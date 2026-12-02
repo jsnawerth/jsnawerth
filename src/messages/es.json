@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "title": "Jerry Nawerth — Desarrollador Full Stack",
+    "description": "Jerry Nawerth es desarrollador Full Stack en Italia y diseña y crea experiencias digitales cuidadas.",
+    "home": "Portfolio",
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "success": "Mensaje recibido"
+  },
+  "nav": {
+    "home": "Inicio",
+    "projects": "Proyectos",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "openMenu": "Abrir navegación",
+    "closeMenu": "Cerrar navegación",
+    "mainNavigation": "Navegación principal",
+    "mobileNavigation": "Navegación móvil",
+    "language": "Idioma",
+    "theme": "Tema de color",
+    "system": "Sistema",
+    "dark": "Oscuro",
+    "light": "Claro",
+    "skip": "Saltar al contenido"
+  },
+  "home": {
+    "eyebrow": "Desarrollador independiente · Italia",
+    "headline": "Creo experiencias digitales",
+    "headlineAccent": "con propósito.",
+    "intro": "Diseño y desarrollo aplicaciones web modernas, combinando un diseño cuidado con una ingeniería fiable.",
+    "explore": "Explorar proyectos",
+    "contact": "Hablemos",
+    "availability": "Abierto a oportunidades seleccionadas",
+    "location": "Italia",
+    "role": "Desarrollador Full Stack",
+    "downloadCv": "Descargar CV",
+    "scroll": "Desplázate para explorar",
+    "workEyebrow": "Proyectos destacados · 01—06",
+    "workTitle": "Una selección de lo que he creado.",
+    "workDescription": "Pequeños experimentos y experiencias web completas, trabajados con atención desde la idea hasta el último detalle.",
+    "allProjects": "Ver todos los proyectos",
+    "expertiseEyebrow": "Mi forma de trabajar",
+    "expertiseTitle": "Diseño con intención. Ingeniería rigurosa.",
+    "expertiseDescription": "Doy estructura a las ideas, cuido los detalles que importan y sigo aprendiendo en cada proyecto.",
+    "expertiseItems": [
+      { "number": "01", "title": "Interfaces cuidadas", "description": "Experiencias claras y adaptables, pensadas para las personas y el contenido." },
+      { "number": "02", "title": "Bases fiables", "description": "Marcado accesible, código mantenible y atención al rendimiento." },
+      { "number": "03", "title": "Aprendizaje continuo", "description": "Curiosidad y práctica para explorar herramientas y resolver problemas." }
+    ],
+    "aboutEyebrow": "Un poco sobre mí",
+    "aboutTitle": "La curiosidad se convirtió en oficio.",
+    "aboutDescription": "Soy Jerry, desarrollador en Italia. Mi curiosidad por entender cómo funciona la tecnología se convirtió en una práctica activa de diseño y desarrollo web.",
+    "aboutLink": "Conoce mi forma de trabajar",
+    "contactEyebrow": "¿Tienes algo en mente?",
+    "contactTitle": "Hagámoslo realidad.",
+    "contactDescription": "Cuéntame un proyecto, una oportunidad o un problema que quieras resolver.",
+    "contactLink": "Ponte en contacto"
+  },
+  "projects": {
+    "eyebrow": "Proyectos destacados · 01—06",
+    "title": "Proyectos",
+    "description": "Una colección de proyectos web independientes y ejercicios de aprendizaje. Cada entrada enlaza a su demo original.",
+    "all": "Todos",
+    "filterLabel": "Filtrar proyectos",
+    "resultsCount": "Proyectos mostrados: {count, plural, one {# proyecto} other {# proyectos}}",
+    "frontend": "Frontend",
+    "business": "Sitios para negocios",
+    "showcase": "Proyecto independiente",
+    "complete": "Demo terminada",
+    "caseStudy": "Ver proyecto",
+    "liveDemo": "Abrir demo",
+    "openNewTab": "se abre en una pestaña nueva",
+    "backToProjects": "Volver a proyectos",
+    "overview": "Resumen",
+    "implemented": "Funcionalidades",
+    "builtWith": "Tecnologías",
+    "notFound": "No se encontró este proyecto.",
+    "items": {
+      "responsive-club": {
+        "title": "Buddy Golf Club",
+        "summary": "Un sitio adaptable para un club, con información sobre golf, gastronomía, alojamiento, eventos y ocio.",
+        "alt": "Vista previa del sitio Buddy Golf Club",
+        "overview": "Un concepto web con varias secciones para Buddy Golf Club, que reúne información sobre el campo, alojamiento, restaurante, zonas de descanso y eventos.",
+        "features": ["Diseño informativo adaptable", "Menú de navegación para móviles", "Secciones de golf, gastronomía, alojamiento, ocio y eventos"]
+      },
+      "phrase-generator": {
+        "title": "Daily Inspiration",
+        "summary": "Un pequeño generador que combina un número de la suerte, una merienda y una cita inspiradora.",
+        "alt": "Vista previa del generador Daily Inspiration",
+        "overview": "Un sencillo ejercicio para navegador que genera un número, una sugerencia de merienda y una cita al pulsar un botón.",
+        "features": ["Generación aleatoria de números", "Selección aleatoria de merienda y cita", "Interacción con un solo botón"]
+      },
+      "business-site": {
+        "title": "Cojones — Caffè all'Italiana",
+        "summary": "Un concepto de web para una cafetería con productos, equipo, contacto y navegación adaptable.",
+        "alt": "Vista previa del sitio Cojones Caffè",
+        "overview": "Un concepto de página única para una cafetería, con una presentación de productos, perfiles del equipo y una sección de contacto.",
+        "features": ["Presentación de productos y equipo", "Menú de navegación adaptable", "Diseño de formulario de contacto"]
+      },
+      "colmar-academy": {
+        "title": "Colmar Academy",
+        "summary": "Una página de academia con información del campus, categorías de cursos y una sección de vídeo.",
+        "alt": "Vista previa del sitio Colmar Academy",
+        "overview": "Una página estática de academia con una introducción, información del campus, categorías de cursos y una sección de tesis con vídeo.",
+        "features": ["Información de campus y orientación", "Diseño de categorías de cursos", "Vídeo integrado"]
+      },
+      "web-style-guide": {
+        "title": "Website Style Guide",
+        "summary": "Una guía interactiva de colores, degradados, muestras tipográficas y temas.",
+        "alt": "Vista previa de Website Style Guide",
+        "overview": "Una guía de estilos en el navegador que presenta una paleta, degradados, fuentes y estilos de texto mediante controles interactivos.",
+        "features": ["Vistas de color HEX, RGB y HSL", "Ejemplos de degradados y tipografía", "Controles de tema claro y oscuro"]
+      },
+      "ecommerce": {
+        "title": "E-Commerce Product List",
+        "summary": "Un catálogo con filtros por categoría, búsqueda, lista de deseos y carrito guardado en el navegador.",
+        "alt": "Inicio de tienda online con categorías de productos",
+        "overview": "Una demo de tienda estática con catálogo JSON, filtros por categoría, búsqueda, vistas de lista y cuadrícula, lista de deseos y carrito guardado en localStorage. El proceso de compra es una simulación frontend y no procesa pagos.",
+        "features": [
+          "Filtros por categoría y búsqueda",
+          "Vistas de cuadrícula y lista con lista de deseos",
+          "Carrito persistente y cantidades gestionadas en localStorage",
+          "Formulario de compra de demostración con validación en el navegador"
+        ]
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "Sobre mí",
+    "title": "Curioso por naturaleza. Desarrollador en la práctica.",
+    "lead": "Soy Jerry Nawerth, desarrollador Full Stack en Italia. Mi interés por la tecnología empezó con el deseo de entender cómo funcionan las cosas.",
+    "storyTitle": "Un camino práctico",
+    "story": "Esa curiosidad se ha convertido en un recorrido constante de aprendizaje y creación para la web. Me gusta descomponer una idea, entender el problema de fondo y transformarla en una experiencia clara y útil.",
+    "approachTitle": "Cómo afronto un problema",
+    "approach": "Empiezo por entender a las personas y el propósito de la petición. Después trabajo desde la estructura: aclaro el contenido, creo una interfaz accesible y adaptable, y refino las interacciones que le dan coherencia.",
+    "languagesTitle": "Un portfolio multilingüe",
+    "languages": "Este portfolio está disponible en inglés, italiano y español. El selector de idioma mantiene la página actual cuando existe su traducción.",
+    "expertiseTitle": "Herramientas y tecnologías",
+    "skillsEyebrow": "Herramientas de trabajo",
+    "expertiseDescription": "Un conjunto práctico de herramientas, desarrollado mediante aprendizaje continuo y proyectos, sin porcentajes arbitrarios.",
+    "skills": {
+      "web": { "title": "Fundamentos web", "items": ["HTML", "CSS", "JavaScript"] },
+      "frameworks": { "title": "Desarrollo de aplicaciones", "items": ["React", "Next.js", "Tailwind CSS"] },
+      "workflow": { "title": "Flujo de trabajo y herramientas creativas", "items": ["Node.js", "Git", "GitHub", "VS Code", "WordPress", "Adobe Illustrator", "Adobe Photoshop"] }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "Hablemos de lo que quieres crear.",
+    "description": "Si tienes una idea de proyecto, una oportunidad profesional o quieres hablar de tecnología, escríbeme y te responderé en cuanto pueda.",
+    "emailLabel": "Correo electrónico",
+    "socialLabel": "También estoy en",
+    "openNewTab": "se abre en una pestaña nueva",
+    "formTitle": "Enviar un mensaje",
+    "name": "Tu nombre",
+    "email": "Correo electrónico",
+    "message": "¿De qué te gustaría hablar?",
+    "submit": "Enviar mensaje",
+    "privacy": "El mensaje se envía mediante la integración existente de FormSubmit.",
+    "successTitle": "Gracias por escribirme.",
+    "successDescription": "Tu mensaje se ha enviado. Me pondré en contacto contigo pronto.",
+    "backHome": "Volver al inicio"
+  },
+  "footer": {
+    "note": "Diseñado y creado con cuidado.",
+    "openNewTab": "se abre en una pestaña nueva",
+    "top": "Volver arriba",
+    "copyright": "© {year} Jerry Nawerth"
+  }
+}

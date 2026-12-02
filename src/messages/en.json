@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "title": "Jerry Nawerth — Full Stack Developer",
+    "description": "Jerry Nawerth is a Full Stack Developer based in Italy, designing and building thoughtful digital experiences.",
+    "home": "Portfolio",
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact",
+    "success": "Message received"
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation",
+    "mainNavigation": "Main navigation",
+    "mobileNavigation": "Mobile navigation",
+    "language": "Language",
+    "theme": "Color theme",
+    "system": "System",
+    "dark": "Dark",
+    "light": "Light",
+    "skip": "Skip to content"
+  },
+  "home": {
+    "eyebrow": "Independent developer · Italy",
+    "headline": "Building digital experiences",
+    "headlineAccent": "with purpose.",
+    "intro": "I design and develop modern web applications, combining thoughtful design with reliable engineering.",
+    "explore": "Explore my work",
+    "contact": "Start a conversation",
+    "availability": "Open to selected opportunities",
+    "location": "Italy",
+    "role": "Full Stack Developer",
+    "downloadCv": "Download CV",
+    "scroll": "Scroll to explore",
+    "workEyebrow": "Selected work · 01—06",
+    "workTitle": "A selection of things I've built.",
+    "workDescription": "Small experiments and complete web experiences, made with care from the first line to the final detail.",
+    "allProjects": "View all projects",
+    "expertiseEyebrow": "How I work",
+    "expertiseTitle": "Design-minded. Engineering-led.",
+    "expertiseDescription": "I bring structure to ideas, pay attention to the details people feel, and keep learning through every build.",
+    "expertiseItems": [
+      { "number": "01", "title": "Thoughtful interfaces", "description": "Clear, responsive experiences built around real content and people." },
+      { "number": "02", "title": "Reliable foundations", "description": "Accessible markup, maintainable code, and careful attention to performance." },
+      { "number": "03", "title": "Continuous learning", "description": "A curious, hands-on approach to exploring tools and solving problems." }
+    ],
+    "aboutEyebrow": "A little about me",
+    "aboutTitle": "Curiosity turned into a craft.",
+    "aboutDescription": "I’m Jerry, a developer based in Italy. A long-standing curiosity about how technology works grew into a hands-on practice of designing and building for the web.",
+    "aboutLink": "More about my approach",
+    "contactEyebrow": "Have something in mind?",
+    "contactTitle": "Let's make it work.",
+    "contactDescription": "Tell me about a project, an opportunity, or a problem you’d like to solve.",
+    "contactLink": "Get in touch"
+  },
+  "projects": {
+    "eyebrow": "Selected work · 01—06",
+    "title": "Projects",
+    "description": "A collection of independent web projects and learning exercises. Each entry links to its original working demo.",
+    "all": "All projects",
+    "filterLabel": "Filter projects",
+    "resultsCount": "Showing {count, plural, one {# project} other {# projects}}",
+    "frontend": "Frontend",
+    "business": "Business websites",
+    "showcase": "Independent showcase",
+    "complete": "Completed demo",
+    "caseStudy": "View project",
+    "liveDemo": "Open live demo",
+    "openNewTab": "opens in a new tab",
+    "backToProjects": "Back to projects",
+    "overview": "Overview",
+    "implemented": "Implemented",
+    "builtWith": "Built with",
+    "notFound": "This project could not be found.",
+    "items": {
+      "responsive-club": {
+        "title": "Buddy Golf Club",
+        "summary": "A responsive club website presenting golf, dining, accommodation, events, and leisure.",
+        "alt": "Buddy Golf Club website preview",
+        "overview": "A multi-section website concept for Buddy Golf Club, bringing together information about the course, accommodation, restaurant, relaxation areas, and events.",
+        "features": ["Responsive informational layout", "Mobile navigation menu", "Course, dining, accommodation, leisure, and event sections"]
+      },
+      "phrase-generator": {
+        "title": "Daily Inspiration",
+        "summary": "A small generator that combines a lucky number, snack suggestion, and inspirational quote.",
+        "alt": "Daily Inspiration phrase generator preview",
+        "overview": "A lightweight browser-based exercise that generates a random number, snack suggestion, and quote when the visitor presses a button.",
+        "features": ["Random number generation", "Random snack and quote selection", "Single-button interaction"]
+      },
+      "business-site": {
+        "title": "Cojones — Caffè all'Italiana",
+        "summary": "A café website concept with product, team, and contact sections and a responsive menu.",
+        "alt": "Cojones coffee website preview",
+        "overview": "A café-themed website concept presenting a coffee menu, team profiles, and a contact section in a single responsive page.",
+        "features": ["Product and team presentation", "Responsive navigation menu", "Contact form layout"]
+      },
+      "colmar-academy": {
+        "title": "Colmar Academy",
+        "summary": "An academy landing page featuring campus information, course categories, and a video exhibit.",
+        "alt": "Colmar Academy website preview",
+        "overview": "A static academy landing page with an introduction, campus information, course categories, and a thesis exhibit featuring a video.",
+        "features": ["Campus and orientation information", "Course category layout", "Embedded video exhibit"]
+      },
+      "web-style-guide": {
+        "title": "Website Style Guide",
+        "summary": "An interactive reference page for color formats, gradients, type specimens, and theme variants.",
+        "alt": "Website Style Guide preview",
+        "overview": "A browser-based style reference that demonstrates a palette, gradients, font choices, and text styles with interactive controls.",
+        "features": ["HEX, RGB, and HSL color views", "Gradient and typography examples", "Light and dark theme controls"]
+      },
+      "ecommerce": {
+        "title": "E-Commerce Product List",
+        "summary": "A product catalog demo with category filters, search, wishlist, and a browser-stored cart.",
+        "alt": "E-commerce storefront homepage with product categories",
+        "overview": "A static storefront demo with a JSON-backed product catalog, category filtering, search, list and grid views, a wishlist, and a cart stored in localStorage. Checkout is a front-end simulation and does not process payments.",
+        "features": [
+          "Product category filtering and search",
+          "Grid and list views with wishlist",
+          "Cart persistence and quantity updates in localStorage",
+          "Front-end checkout form with client-side validation"
+        ]
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Curious by nature. Developer by practice.",
+    "lead": "I’m Jerry Nawerth, a Full Stack Developer based in Italy. My interest in technology began with wanting to understand how things work.",
+    "storyTitle": "A hands-on path",
+    "story": "That curiosity has grown into a practical, ongoing journey of learning and making for the web. I enjoy taking an idea apart, understanding the problem underneath it, and bringing it back together as a clear, useful experience.",
+    "approachTitle": "How I approach a problem",
+    "approach": "I start by understanding the people and purpose behind a request. Then I work from the structure outward: make the content clear, build a responsive and accessible interface, and refine the small interactions that make it feel considered.",
+    "languagesTitle": "A multilingual portfolio",
+    "languages": "This portfolio is available in English, Italian, and Spanish. The language switcher keeps you on the same page when a translation is available.",
+    "expertiseTitle": "Tools and technologies",
+    "skillsEyebrow": "A practical toolkit",
+    "expertiseDescription": "A practical toolkit gathered through ongoing learning and project work—without arbitrary proficiency scores.",
+    "skills": {
+      "web": { "title": "Web foundations", "items": ["HTML", "CSS", "JavaScript"] },
+      "frameworks": { "title": "Application development", "items": ["React", "Next.js", "Tailwind CSS"] },
+      "workflow": { "title": "Workflow and creative tools", "items": ["Node.js", "Git", "GitHub", "VS Code", "WordPress", "Adobe Illustrator", "Adobe Photoshop"] }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's talk about what you're building.",
+    "description": "For project ideas, professional opportunities, or a good technical conversation, send a note and I’ll get back to you.",
+    "emailLabel": "Email",
+    "socialLabel": "Elsewhere",
+    "openNewTab": "opens in a new tab",
+    "formTitle": "Send a message",
+    "name": "Your name",
+    "email": "Email address",
+    "message": "What would you like to discuss?",
+    "submit": "Send message",
+    "privacy": "Your message is sent through the existing FormSubmit contact integration.",
+    "successTitle": "Thank you for reaching out.",
+    "successDescription": "Your message has been submitted. I’ll be in touch as soon as I can.",
+    "backHome": "Back to home"
+  },
+  "footer": {
+    "note": "Designed and built with care.",
+    "openNewTab": "opens in a new tab",
+    "top": "Back to top",
+    "copyright": "© {year} Jerry Nawerth"
+  }
+}

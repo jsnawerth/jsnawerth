@@ -78,21 +78,42 @@
 
 ## Portfolio development and deployment
 
-The portfolio runs on Next.js with the App Router. Start it locally with `npm install` and
-`npm run dev`; run `npm run build`, `npm run typecheck`, and `npm run lint` before publishing.
+This portfolio uses Next.js App Router, TypeScript, Tailwind CSS, and next-intl. Install
+dependencies with `npm install`, then start the development server with `npm run dev`. Before
+publishing, run `npm run lint`, `npm run typecheck`, and `npm run build`.
+
+The portfolio is available in English, Italian, and Spanish under `/en`, `/it`, and `/es`.
+Theme selection supports light, dark, and system preferences. Localized UI copy lives in
+`src/messages/`; keep the three dictionaries in sync when changing shared interface text.
 
 On Netlify, use the repository root as the base directory and `npm run build` as the build
-command. Leave the publish directory unset so Netlify can use its Next.js runtime. Standalone
-project demos are served from `public/demos` and retain their original file structure.
+command. Leave the publish directory unset so Netlify can use its Next.js runtime. Netlify's
+`URL` environment variable supplies the canonical origin at build time. Set `NEXT_PUBLIC_SITE_URL`
+to override it when needed, especially for custom domains or local production checks.
 
 ### Repository structure
 
-- `src/app/` contains the portfolio routes and global styles.
-- `src/components/` contains reusable portfolio components.
-- `src/data/` contains typed portfolio project data.
-- `public/resources/` contains portfolio images and public profile assets.
-- `public/demos/` contains the six standalone demos and their unchanged relative asset trees.
-- Root configuration files define Next.js, TypeScript, Tailwind CSS, ESLint, and Netlify.
+- `src/app/[locale]/` contains localized pages, metadata, and Open Graph images.
+- `src/app/globals.css` and `src/app/site.css` define the global reset and visual system.
+- `src/components/` contains shared navigation, project, contact, and motion components.
+- `src/data/` contains typed project and site configuration.
+- `src/i18n/` configures locale routing and message loading.
+- `src/messages/` contains the matching English, Italian, and Spanish dictionaries.
+- `public/resources/` contains portfolio preview images and public profile assets.
+- `public/demos/` contains six standalone HTML/CSS/JavaScript projects. Their original
+  directories and asset paths are preserved, and demo URLs do not receive locale prefixes.
+
+### Updating portfolio content
+
+To add or edit a project, update `src/data/projects.ts`, add its translated case-study copy to the
+`projects.items` section in all three message dictionaries, and place any portfolio preview image
+in `public/resources/img/`. Keep standalone demo files and their relative assets inside
+`public/demos/`; do not convert them into Next.js pages. The localized project detail route and
+reusable card render the centralized project data.
+
+The contact form retains its existing FormSubmit endpoint. It redirects to a localized success
+page after submission; checkout in the ecommerce demo remains a client-side simulation. No CV
+download is shown until a CV file is provided.
 
 The style-guide demo links its title back to its own page. Its former link targeted a nonexistent
 `index.html`; `style-guide.html` is the demo's only page and its project entrypoint.

@@ -1,62 +1,81 @@
+export type ProjectCategory = "frontend" | "business";
+
 export type Project = {
-  title: string;
-  href: string;
+  slug: string;
   image: string;
-  alt: string;
-  width: number;
-  height: number;
-  description?: string;
+  imageWidth: number;
+  imageHeight: number;
+  category: ProjectCategory;
+  technologies: readonly string[];
+  demoHref: string;
+  featured: boolean;
 };
 
-export const projects: Project[] = [
+export const projects = [
   {
-    title: "Responsive Club",
-    href: "/demos/responsive-club/club.html",
+    slug: "responsive-club",
     image: "/resources/img/responsive-club.png",
-    alt: "Buddy Golf Club responsive website preview",
-    width: 880,
-    height: 440,
+    imageWidth: 880,
+    imageHeight: 440,
+    category: "business",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    demoHref: "/demos/responsive-club/club.html",
+    featured: true,
   },
   {
-    title: "Phrase Generator",
-    href: "/demos/phrase-gen/index.html",
+    slug: "phrase-generator",
     image: "/resources/img/phrase-gen.png",
-    alt: "Daily inspiration phrase generator preview",
-    width: 878,
-    height: 439,
+    imageWidth: 878,
+    imageHeight: 439,
+    category: "frontend",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    demoHref: "/demos/phrase-gen/index.html",
+    featured: true,
   },
   {
-    title: "Business Site",
-    href: "/demos/business-site/business.html",
+    slug: "business-site",
     image: "/resources/img/responsive-business.png",
-    alt: "Cojones coffee business website preview",
-    width: 854,
-    height: 427,
+    imageWidth: 854,
+    imageHeight: 427,
+    category: "business",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    demoHref: "/demos/business-site/business.html",
+    featured: true,
   },
   {
-    title: "Colmar Academy",
-    href: "/demos/capstone_colmar/colmar-academy.html",
+    slug: "colmar-academy",
     image: "/resources/img/colmar-academy.png",
-    alt: "Colmar Academy website preview",
-    width: 924,
-    height: 462,
+    imageWidth: 924,
+    imageHeight: 462,
+    category: "frontend",
+    technologies: ["HTML", "CSS"],
+    demoHref: "/demos/capstone_colmar/colmar-academy.html",
+    featured: true,
   },
   {
-    title: "Web Style Guide",
-    href: "/demos/web-style-guide/style-guide.html",
+    slug: "web-style-guide",
     image: "/resources/img/web-style.png",
-    alt: "Website style guide preview",
-    width: 918,
-    height: 459,
+    imageWidth: 918,
+    imageHeight: 459,
+    category: "frontend",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    demoHref: "/demos/web-style-guide/style-guide.html",
+    featured: true,
   },
   {
-    title: "E-Commerce Product List",
-    href: "/demos/ecommerce/index.html",
+    slug: "ecommerce",
     image: "/resources/img/ecommerce.png",
-    alt: "E-commerce storefront homepage with product categories",
-    width: 1440,
-    height: 720,
-    description:
-      "A responsive product catalog with category filtering, search, grid and list views, a wishlist, and a cart saved in local storage. Checkout is a front-end demonstration, not payment processing.",
+    imageWidth: 1440,
+    imageHeight: 720,
+    category: "frontend",
+    technologies: ["HTML", "CSS", "JavaScript modules", "JSON", "localStorage"],
+    demoHref: "/demos/ecommerce/index.html",
+    featured: true,
   },
-];
+] as const satisfies Project[];
+
+export type ProjectSlug = (typeof projects)[number]["slug"];
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}
