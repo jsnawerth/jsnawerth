@@ -1,0 +1,31 @@
+#menu-toggle {
+  display: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+#menu-toggle::after {
+  content: none;
+}
+
+#navbar .logo {
+  width: auto;
+}
+
+#menu-icon {
+  height: auto;
+}
+
+.projects img {
+  height: auto;
+}
+
+@media only screen and (max-width: 940px) {
+  #menu-toggle {
+    display: block;
+  }
+}

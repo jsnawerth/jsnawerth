@@ -19,7 +19,7 @@ body{
 header{
     font-family: 'Work Sans', "Merriweather";
     font-weight: 500;
-    background-image: url('./img/Banner-desktop.png');
+    background-image: url('/resources/img/Banner-desktop.png');
     height: 700px;
     background-position: center;
     background-repeat: no-repeat;
@@ -138,7 +138,7 @@ nav{
         margin: 0 2%;
     }
     header{
-        background-image: url('./img/Banner-tablet.png');
+        background-image: url('/resources/img/Banner-tablet.png');
         height: 600px;
     }
     .text-over{
@@ -151,7 +151,7 @@ nav{
 @media only screen and (max-width:426px){
     header{
         height: 600px;
-        background-image: url('./img/Banner-mobile.png');
+        background-image: url('/resources/img/Banner-mobile.png');
     }
     .logo{
         height: 80px;
@@ -264,6 +264,11 @@ nav{
 .project{
     flex-basis: 500px;
     flex-grow: 1;
+}
+.project-description{
+    max-width: 42rem;
+    margin: 0 auto;
+    line-height: 1.4;
 }
 .projects img{
     width: 100%;

@@ -11,7 +11,7 @@ const saveCartToLocalStorage = () => {
   const cartItems = document.querySelectorAll('.checkout-item');
   const cart = [];
   cartItems.forEach(cartItem => {
-    const productName = cartItem.querySelector('.description h3').textContent;
+    const productName = cartItem.querySelector('.description .checkout-item__name').textContent;
     const productPrice = cartItem.querySelector('.description p:last-child').textContent;
     const imgSrc = cartItem.querySelector('img').getAttribute('src');
     const quantity = parseInt(cartItem.querySelector('.quantity').textContent);
@@ -185,4 +185,3 @@ form.addEventListener('submit', function(event) {
   mainArea.appendChild(success);
   localStorage.removeItem('cart');
 });
-

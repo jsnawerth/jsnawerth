@@ -9,7 +9,7 @@
 
 <br>
 
-<p><img align="right" src='./resources/profile/animation.gif' alt="jsnawerth" /></p>
+<p><img align="right" src='./public/resources/profile/animation.gif' alt="jsnawerth" /></p>
 
 - 🌱 I’m currently learning Full-Stack Development and other programming languages
 
@@ -75,3 +75,24 @@
 <p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=jsnawerth&theme=dark&background=0d1117&date_format=M%20j%5B%2C%20Y%5D" alt="jsnawerth" /></p>
 
 [Jerry Nawerth](https://github.com/jsnawerth)
+
+## Portfolio development and deployment
+
+The portfolio runs on Next.js with the App Router. Start it locally with `npm install` and
+`npm run dev`; run `npm run build`, `npm run typecheck`, and `npm run lint` before publishing.
+
+On Netlify, use the repository root as the base directory and `npm run build` as the build
+command. Leave the publish directory unset so Netlify can use its Next.js runtime. Standalone
+project demos are served from `public/demos` and retain their original file structure.
+
+### Repository structure
+
+- `src/app/` contains the portfolio routes and global styles.
+- `src/components/` contains reusable portfolio components.
+- `src/data/` contains typed portfolio project data.
+- `public/resources/` contains portfolio images and public profile assets.
+- `public/demos/` contains the six standalone demos and their unchanged relative asset trees.
+- Root configuration files define Next.js, TypeScript, Tailwind CSS, ESLint, and Netlify.
+
+The style-guide demo links its title back to its own page. Its former link targeted a nonexistent
+`index.html`; `style-guide.html` is the demo's only page and its project entrypoint.
