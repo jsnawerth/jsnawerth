@@ -43,6 +43,7 @@ export function ProjectCard({
           alt={copy.alt}
           width={project.imageWidth}
           height={project.imageHeight}
+          transitionSlug={project.slug}
         />
       </Link>
       <div className="project-card-copy">

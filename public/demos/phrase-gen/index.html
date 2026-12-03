@@ -5,22 +5,33 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phrase Generator</title>
+    <meta name="theme-color" content="#f5f2e9">
     <link rel="stylesheet" href="./index.css">
 </head>
 <body>
     <header>
-        <h1>Your daily Inspiration</h1>
+        <div class="header-inner">
+            <p class="eyebrow">A MOMENT FOR YOU</p>
+            <h1>Your daily Inspiration</h1>
+        </div>
     </header>
     <main>
-        <section>
-            <p class="heading">Your lucky number!</p>
-            <p id="number" class="content">???</p>
-            <p class="heading">Your snack for today!</p>
-            <p id="snack" class="content">???</p>
-            <p class="heading">Your personal inspirational quote!</p>
-            <p id="quote" class="content quote">???</p>
-
-            <button id="btn">Generate</button>
+        <section class="generator" aria-label="Daily inspiration generator">
+            <div class="results" aria-live="polite" aria-atomic="true">
+                <article class="result-card result-number">
+                    <h2 class="heading">Your lucky number!</h2>
+                    <p id="number" class="content">???</p>
+                </article>
+                <article class="result-card result-snack">
+                    <h2 class="heading">Your snack for today!</h2>
+                    <p id="snack" class="content">???</p>
+                </article>
+                <article class="result-card result-quote">
+                    <h2 class="heading">Your personal inspirational quote!</h2>
+                    <p id="quote" class="content quote">???</p>
+                </article>
+            </div>
+            <button id="btn" type="button">Generate today's inspiration <span aria-hidden="true">↗</span></button>
         </section>
         
 

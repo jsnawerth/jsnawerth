@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { ImmersiveHero } from "@/components/ImmersiveHero";
+import { DigitalPortrait } from "@/components/DigitalPortrait";
+import { ClosingContactHero } from "@/components/ClosingContactHero";
 import { MagneticLink } from "@/components/MagneticLink";
-import { ProjectCard, type ProjectCardCopy } from "@/components/ProjectCard";
+import { FeaturedProjectGallery } from "@/components/FeaturedProjectGallery";
 import { Reveal } from "@/components/Reveal";
+import { SectionIndex } from "@/components/SectionIndex";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { getHomeSectionAnchor } from "@/data/homeSections";
 import { isLocale, routing } from "@/i18n/routing";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -25,15 +29,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
 
   const [t, projectsT, messages] = await Promise.all([getTranslations("home"), getTranslations("projects"), getMessages()]);
-  const projectLabels = {
-    kind: projectsT("showcase"),
-    status: projectsT("complete"),
-    technologyLabel: projectsT("builtWith"),
-    caseStudy: projectsT("caseStudy"),
-    liveDemo: projectsT("liveDemo"),
-    openNewTab: projectsT("openNewTab"),
-  };
-  const projectCopies = messages.projects.items;
+  const featuredProjects = projects.filter((project) => project.featured).map((project) => ({
+    ...project,
+    copy: {
+      ...messages.projects.items[project.slug],
+      category: projectsT(project.category),
+    },
+  }));
   const expertise = t.raw("expertiseItems") as {
     number: string;
     title: string;
@@ -54,89 +56,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         id='main-content'
         className='page-enter'
       >
-        <section
-          className={`hero hero--${siteConfig.heroVariant}`}
-          id='top'
-        >
-          <div className='hero-inner container'>
-            <div className='hero-main'>
-              <p className='eyebrow hero-eyebrow'>{t("eyebrow")}</p>
-              {siteConfig.availability && (
-                <p className='availability'>
-                  <span aria-hidden='true' />
-                  {t("availability")}
-                </p>
-              )}
-              <h1 className='display-heading hero-title'>
-                <span className='hero-line'>{t("headline")}</span>
-                <span className='hero-line hero-title-accent'>{t("headlineAccent")}</span>
-              </h1>
-              <p className='hero-intro'>{t("intro")}</p>
-              <div className='hero-actions'>
-                <MagneticLink
-                  className='button-primary'
-                  href='/projects'
-                >
-                  {t("explore")} <span aria-hidden='true'>↘</span>
-                </MagneticLink>
-                <MagneticLink
-                  className='button-secondary'
-                  href='/contact'
-                >
-                  {t("contact")} <span aria-hidden='true'>↗</span>
-                </MagneticLink>
-                {siteConfig.cvHref && (
-                  <a
-                    className='text-link'
-                    href={siteConfig.cvHref}
-                    download
-                  >
-                    {t("downloadCv")} ↓
-                  </a>
-                )}
-              </div>
-            </div>
-            <div
-              className='hero-aside'
-              aria-hidden={siteConfig.heroVariant === "typography" || !siteConfig.heroPortrait ? true : undefined}
-            >
-              {siteConfig.heroPortrait && siteConfig.heroVariant !== "typography" ? (
-                <Image
-                  className={`hero-portrait hero-portrait--${siteConfig.heroVariant}`}
-                  src={siteConfig.heroPortrait.src}
-                  alt={siteConfig.heroPortrait.alt}
-                  width={siteConfig.heroPortrait.width}
-                  height={siteConfig.heroPortrait.height}
-                  priority
-                />
-              ) : (
-                <>
-                  <div className='hero-orbit hero-orbit-one' />
-                  <div className='hero-orbit hero-orbit-two' />
-                  <div className='hero-coordinate'>
-                    45° 58′ N <br /> 9° 26′ E
-                  </div>
-                  <span className='hero-mark'>JSNV.</span>
-                </>
-              )}
-            </div>
-            <a
-              className='scroll-cue'
-              href='#selected-work'
-            >
-              <span>{t("scroll")}</span>
-              <span aria-hidden='true'>↓</span>
-            </a>
-            <p className='hero-location'>
-              {t("location")} · {t("role")}
-            </p>
-          </div>
-        </section>
+        <ImmersiveHero
+          locale={locale}
+          eyebrow={t("eyebrow")}
+          titleFirst={t("heroTitleFirst")}
+          titleSecond={t("heroTitleSecond")}
+          role={t("role")}
+          intro={t("intro")}
+          explore={t("explore")}
+          contact={t("contact")}
+          location={t("location")}
+          scroll={t("scroll")}
+          availability={siteConfig.availability ? t("availability") : null}
+        />
 
         <section
-          className='work-section section-space'
-          id='selected-work'
+          className='work-section section-space indexed-section'
+          id={getHomeSectionAnchor("projects")}
         >
+          <SectionIndex section="projects" />
           <div className='container'>
             <Reveal className='section-intro'>
               <div className='section-intro-copy'>
@@ -145,25 +83,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </div>
               <p>{t("workDescription")}</p>
             </Reveal>
-            <div className='projects-grid home-projects'>
-              {projects
-                .filter((project) => project.featured)
-                .map((project) => {
-                  const copy = projectCopies[project.slug];
-                  const cardCopy: ProjectCardCopy = {
-                    ...copy,
-                    category: projectsT(project.category),
-                    ...projectLabels,
-                  };
-                  return (
-                    <ProjectCard
-                      key={project.slug}
-                      project={project}
-                      copy={cardCopy}
-                    />
-                  );
-                })}
-            </div>
+          </div>
+          <FeaturedProjectGallery
+            projects={featuredProjects}
+            label={t("workTitle")}
+            eyebrow={t("featuredProject")}
+            previous={t("previousProject")}
+            next={t("nextProject")}
+            liveDemo={projectsT("liveDemo")}
+            openNewTab={projectsT("openNewTab")}
+          />
+          <div className='container'>
             <div className='section-end-link'>
               <MagneticLink
                 className='text-link'
@@ -175,7 +105,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        <section className='expertise-section section-space'>
+        <section
+          className='expertise-section section-space indexed-section'
+          id={getHomeSectionAnchor("expertise")}
+        >
+          <SectionIndex section="expertise" />
           <div className='container expertise-layout'>
             <Reveal className='expertise-heading'>
               <p className='eyebrow'>{t("expertiseEyebrow")}</p>
@@ -205,14 +139,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        <section className='about-preview section-space'>
+        <section
+          className='about-preview section-space indexed-section'
+          id={getHomeSectionAnchor("about")}
+        >
+          <SectionIndex section="about" />
           <div className='container about-preview-layout'>
-            <div
-              className='about-index'
-              aria-hidden='true'
-            >
-              02 / 03
-            </div>
+            <DigitalPortrait alt={t("aboutPortraitAlt")} />
             <Reveal className='about-preview-copy'>
               <p className='eyebrow'>{t("aboutEyebrow")}</p>
               <h2 className='section-heading'>{t("aboutTitle")}</h2>
@@ -227,21 +160,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        <section className='contact-cta section-space'>
-          <div className='container contact-cta-inner'>
-            <Reveal>
-              <p className='eyebrow'>{t("contactEyebrow")}</p>
-              <h2 className='display-heading'>{t("contactTitle")}</h2>
-              <p>{t("contactDescription")}</p>
-              <MagneticLink
-                className='button-primary'
-                href='/contact'
-              >
-                {t("contactLink")} <span aria-hidden='true'>↗</span>
-              </MagneticLink>
-            </Reveal>
-          </div>
-        </section>
+        <ClosingContactHero
+          eyebrow={t("contactEyebrow")}
+          title={t("contactTitle")}
+          description={t("contactDescription")}
+          contact={t("contactLink")}
+        />
       </main>
       <script
         type='application/ld+json'

@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/routing";
+import { ProjectTransitionProvider } from "./ProjectTransitionProvider";
 
 export function AppProviders({
   children,
@@ -25,7 +26,9 @@ export function AppProviders({
         enableSystem
         disableTransitionOnChange
       >
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        <MotionConfig reducedMotion="user">
+          <ProjectTransitionProvider>{children}</ProjectTransitionProvider>
+        </MotionConfig>
       </ThemeProvider>
     </NextIntlClientProvider>
   );

@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="./capstone-resources/style.css">
 </head>
 <body>
-    <header>
+    <header id="top">
         <div class="d-flex header">
             <div class="logo">
                 <img src="./capstone-resources/images/ic-logo.svg" alt="Colmar Academy Logo">
@@ -16,34 +16,34 @@
             </div>
             <nav>
                 <ul>
-                    <li><a href="#">On campus</a></li>
-                    <li><a href="#">Online</a></li>
-                    <li><a href="#">For companies</a></li>
-                    <li><a href="#">Sign in</a></li>
+                    <li><a href="#information">On campus</a></li>
+                    <li><a href="#courses">Online</a></li>
+                    <li><a href="#courses">For companies</a></li>
+                    <li><a href="#contact">Sign in</a></li>
                 </ul>
             </nav>
-                <a class="nav" href="#"><img src="./capstone-resources/images/ic-logo.svg" alt=""></a>
-                <a class="nav" href="#"><img src="./capstone-resources/images/ic-on-campus.svg" alt=""></a>
-                <a class="nav" href="#"><img src="./capstone-resources/images/ic-online.svg" alt=""></a>
-                <a class="nav" href="#"><img src="./capstone-resources/images/ic-login.svg" alt=""></a>
+                <a class="nav" href="#top" aria-label="Colmar Academy home"><img src="./capstone-resources/images/ic-logo.svg" alt=""></a>
+                <a class="nav" href="#information" aria-label="On campus"><img src="./capstone-resources/images/ic-on-campus.svg" alt=""></a>
+                <a class="nav" href="#courses" aria-label="Online courses"><img src="./capstone-resources/images/ic-online.svg" alt=""></a>
+                <a class="nav" href="#contact" aria-label="Sign in"><img src="./capstone-resources/images/ic-login.svg" alt=""></a>
         </div>
     </header>
     <main>
         <section class="banner">
             <div class="container d-flex banner-container">
                 <div class="left-2">
-                    <img src="./capstone-resources/images/banner.jpg" alt="">
+                    <img src="./capstone-resources/images/banner.jpg" alt="Students studying together outdoors on campus">
                 </div>
                 <div class="right-2 banner-right">
                     <div class="banner-text">
                         <h1>Learn something new everyday</h1>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                        <a href="#"><button>Start Here</button></a>
+                        <a class="button" href="#courses">Start Here</a>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="information">
+        <section class="information" id="information">
             <div class="container d-flex info">
                 <div class="left-2 info-left">
                     <img src="./capstone-resources/images/information-main.jpg" alt="Campus student reading a book by the lake">
@@ -55,7 +55,10 @@
                 <div class="right-2 b-left">
                     <article>
                         <figure>
-                            <img class="orientation" src="./capstone-resources/images/information-orientation.jpg" alt="">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="./capstone-resources/images/information-orientation-mobile.jpg">
+                                <img class="orientation" src="./capstone-resources/images/information-orientation.jpg" alt="Students walking through the campus">
+                            </picture>
                         </figure>
                         <section>
                             <h3>Orientation date</h3>
@@ -65,7 +68,10 @@
                     </article>
                     <article>
                         <figure>
-                            <img class="campus" src="./capstone-resources/images/information-campus.jpg" alt="">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="./capstone-resources/images/information-campus-mobile.jpg">
+                                <img class="campus" src="./capstone-resources/images/information-campus.jpg" alt="Campus buildings and grounds">
+                            </picture>
                         </figure>
                         <section>
                             <h3>Orientation date</h3>
@@ -75,7 +81,10 @@
                     </article>
                     <article>
                         <figure>
-                            <img class="lecture" src="./capstone-resources/images/information-guest-lecture.jpg" alt="">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="./capstone-resources/images/information-guest-lecture-mobile.jpg">
+                                <img class="lecture" src="./capstone-resources/images/information-guest-lecture.jpg" alt="Guest lecturer sharing ideas with students">
+                            </picture>
                         </figure>
                         <section>
                             <h3>Orientation date</h3>
@@ -86,13 +95,13 @@
                 </div>
             </div>
         </section>
-        <section class="gallery">
+        <section class="gallery" id="courses">
             <div class="container">
                 <h2>Start learning</h2>
                 <div class="d-flex flex-wrap gallery-container">
                     <article>
                         <figure>
-                            <img src="./capstone-resources/images/course-software.jpg" alt="">
+                            <img src="./capstone-resources/images/course-software.jpg" alt="Software engineering course">
                         </figure>
                         <section>
                             <h3>Software engineering</h3>
@@ -102,7 +111,7 @@
                     </article>
                     <article>
                         <figure>
-                            <img src="./capstone-resources/images/course-computer-art.jpg" alt="">
+                            <img src="./capstone-resources/images/course-computer-art.jpg" alt="Computer art course">
                         </figure>
                         <section>
                             <h3>Computer art</h3>
@@ -112,7 +121,7 @@
                     </article>
                     <article>
                         <figure>
-                            <img src="./capstone-resources/images/course-design.jpg" alt="">
+                            <img src="./capstone-resources/images/course-design.jpg" alt="Design course">
                         </figure>
                         <section>
                             <h3>Design</h3>
@@ -122,7 +131,7 @@
                     </article>
                     <article>
                         <figure>
-                            <img src="./capstone-resources/images/course-data.jpg" alt="">
+                            <img src="./capstone-resources/images/course-data.jpg" alt="Data course">
                         </figure>
                         <section>
                             <h3>Data</h3>
@@ -132,7 +141,7 @@
                     </article>
                     <article>
                         <figure>
-                            <img src="./capstone-resources/images/course-business.jpg" alt="">
+                            <img src="./capstone-resources/images/course-business.jpg" alt="Business course">
                         </figure>
                         <section>
                             <h3>Business</h3>
@@ -142,7 +151,7 @@
                     </article>
                     <article>
                         <figure>
-                            <img src="./capstone-resources/images/course-marketing.jpg" alt="">
+                            <img src="./capstone-resources/images/course-marketing.jpg" alt="Marketing course">
                         </figure>
                         <section>
                             <h3>Marketing</h3>
@@ -153,19 +162,19 @@
                 </div>
             </div>
         </section>
-        <section class="thesis">
+        <section class="thesis" id="thesis">
             
             <h2>Thesis exhibit</h2>
             <div class="container d-flex thesis-container">
                 <div class="left-2">
-                    <video src="./capstone-resources/videos/thesis.mp4" controls autoplay muted></video>
+                    <video src="./capstone-resources/videos/thesis.mp4" controls autoplay muted playsinline aria-label="Thesis project exhibit video"></video>
                     <h3>Reimagine urban</h3>
                     <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
                 </div>
                 <div class="right-2">
                     <article>
                         <figure>
-                            <img src="./capstone-resources/images/thesis-fisma.jpg" alt="">
+                            <img src="./capstone-resources/images/thesis-fisma.jpg" alt="Students collaborating on the Fisma design project">
                         </figure>
                         <section>
                             <h3>Fisma: Design and Prototype</h3>
@@ -174,7 +183,7 @@
                     </article>
                     <article>
                         <figure>
-                            <img src="./capstone-resources/images/thesis-now-and-then.jpg" alt="">
+                            <img src="./capstone-resources/images/thesis-now-and-then.jpg" alt="Urban research project about New York">
                         </figure>
                         <section>
                             <h3>Now and then</h3>
@@ -185,7 +194,7 @@
             </div>
         </section>
     </main>
-    <footer>
+    <footer id="contact">
         <div class="container d-flex footer">
             <p>&copy; 2016 Colmar Academy. All rights reserved</p>
             <p class="footer-right"><a href="#">Terms</a> <a href="#">Privacy</a></p>

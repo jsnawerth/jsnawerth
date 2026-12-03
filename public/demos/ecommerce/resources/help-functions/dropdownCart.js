@@ -3,22 +3,26 @@ export const toggleCartOrWishlist = () => {
     const cartMenu = document.querySelector('.cart-container');
     const wishBtns = document.querySelectorAll('.wishDropdown');
     const wishMenu = document.querySelector('.wishlist-container');
+    const closeMenu = (menu, buttons) => {
+      menu.classList.remove('showMenu');
+      buttons.forEach(button => button.setAttribute('aria-expanded', 'false'));
+    };
   
     cartBtns.forEach((cartBtn) => {
       cartBtn.addEventListener('click', () => {
-        if (wishMenu.classList.contains('showMenu')) {
-          wishMenu.classList.remove('showMenu');
-        }
-        cartMenu.classList.toggle('showMenu');
+        closeMenu(wishMenu, wishBtns);
+        const isOpen = !cartMenu.classList.contains('showMenu');
+        cartMenu.classList.toggle('showMenu', isOpen);
+        cartBtn.setAttribute('aria-expanded', String(isOpen));
       });
     });
   
     wishBtns.forEach((wishBtn) => {
       wishBtn.addEventListener('click', () => {
-        if (cartMenu.classList.contains('showMenu')) {
-          cartMenu.classList.remove('showMenu');
-        }
-        wishMenu.classList.toggle('showMenu');
+        closeMenu(cartMenu, cartBtns);
+        const isOpen = !wishMenu.classList.contains('showMenu');
+        wishMenu.classList.toggle('showMenu', isOpen);
+        wishBtn.setAttribute('aria-expanded', String(isOpen));
       });
     });
   if(document.getElementById('container')){
@@ -37,14 +41,21 @@ export const toggleCartOrWishlist = () => {
       });
   
       if (!clickedInside && cartMenu.classList.contains('showMenu') && !cartMenu.contains(clickedElement) && !clickedElement.classList.contains('cartBtn')) {
-        cartMenu.classList.remove('showMenu');
+        closeMenu(cartMenu, cartBtns);
       }
 
       if (!clickedInside && wishMenu.classList.contains('showMenu') && !wishMenu.contains(clickedElement) && !clickedElement.classList.contains('wishlistBtn')) {
-        wishMenu.classList.remove('showMenu');
+        closeMenu(wishMenu, wishBtns);
       }
     });
   }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeMenu(cartMenu, cartBtns);
+      closeMenu(wishMenu, wishBtns);
+    }
+  });
     
   };
   

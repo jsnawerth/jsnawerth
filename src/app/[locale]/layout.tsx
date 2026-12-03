@@ -54,6 +54,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${geist.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
     >
@@ -62,7 +63,7 @@ export default async function LocaleLayout({
           <a className="skip-link" href="#main-content">
             {messages.nav.skip}
           </a>
-          <div className="site-shell">
+          <div className="site-shell" id="top">
             <SiteNav />
             {children}
             <SiteFooter />

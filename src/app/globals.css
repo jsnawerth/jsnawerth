@@ -4,15 +4,16 @@
 
 :root {
   color-scheme: light;
-  --color-background: #f8f8f6;
-  --color-surface: #ffffff;
-  --color-border: #e4e4e7;
-  --color-text: #18181b;
-  --color-muted: #52525b;
-  --color-subtle: #71717a;
-  --color-accent: #4338ca;
-  --color-accent-soft: #eeedff;
-  --color-selection: #d9d6ff;
+  --color-background: #f3f1eb;
+  --color-surface: #faf9f5;
+  --color-border: #d8d6cf;
+  --color-text: #171715;
+  --color-muted: #5b5a54;
+  --color-subtle: #77766f;
+  --color-accent: #514bb4;
+  --color-accent-soft: #e9e7f8;
+  --color-selection: #d8d5f1;
+  --nav-height: 5.25rem;
   --container-site: 1280px;
   --container-reading: 760px;
   --space-section: clamp(5.5rem, 11vw, 10rem);
@@ -26,14 +27,14 @@
 
 .dark {
   color-scheme: dark;
-  --color-background: #09090b;
-  --color-surface: #141416;
-  --color-border: #27272a;
-  --color-text: #fafafa;
-  --color-muted: #a1a1aa;
-  --color-subtle: #71717a;
-  --color-accent: #818cf8;
-  --color-accent-soft: #1c1c31;
+  --color-background: #0c0c0b;
+  --color-surface: #151513;
+  --color-border: #33332f;
+  --color-text: #f2f0e9;
+  --color-muted: #a4a29a;
+  --color-subtle: #77766f;
+  --color-accent: #a6a0f4;
+  --color-accent-soft: #29273e;
   --color-selection: #39366b;
 }
 
@@ -41,9 +42,15 @@
   box-sizing: border-box;
 }
 
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
 html {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: calc(var(--nav-height) + 1rem);
   background: var(--color-background);
 }
 
@@ -299,8 +306,8 @@ select:focus-visible {
 }
 
 .site-footer {
-  padding: 2rem 0;
-  border-top: 1px solid var(--color-border);
+  padding: 1.75rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent);
 }
 
 .footer-inner {
@@ -322,7 +329,15 @@ select:focus-visible {
   color: var(--color-text);
 }
 
-@media (max-width: 720px) {
+.footer-links a {
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+@media (max-width: 620px) {
+  :root {
+    --nav-height: 4.4rem;
+  }
+
   .section-intro {
     grid-template-columns: 1fr;
     gap: 1.5rem;

@@ -1,14 +1,35 @@
 export type ProjectCategory = "frontend" | "business";
 
-export type Project = {
+export type ProjectCaseStudyImageLayout =
+  | "wide"
+  | "centered"
+  | "pair"
+  | "comparison";
+
+export type ProjectCaseStudyImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: Record<"en" | "it" | "es", string>;
+};
+
+export type ProjectCaseStudy = {
+  sourceHref?: string;
+  galleryLayout?: ProjectCaseStudyImageLayout;
+  gallery?: readonly ProjectCaseStudyImage[];
+};
+
+type ProjectDefinition = {
   slug: string;
   image: string;
   imageWidth: number;
   imageHeight: number;
+  portraitImage?: string;
   category: ProjectCategory;
   technologies: readonly string[];
   demoHref: string;
   featured: boolean;
+  caseStudy?: ProjectCaseStudy;
 };
 
 export const projects = [
@@ -20,7 +41,7 @@ export const projects = [
     category: "business",
     technologies: ["HTML", "CSS", "JavaScript"],
     demoHref: "/demos/responsive-club/club.html",
-    featured: true,
+    featured: false,
   },
   {
     slug: "phrase-generator",
@@ -30,7 +51,7 @@ export const projects = [
     category: "frontend",
     technologies: ["HTML", "CSS", "JavaScript"],
     demoHref: "/demos/phrase-gen/index.html",
-    featured: true,
+    featured: false,
   },
   {
     slug: "business-site",
@@ -60,7 +81,7 @@ export const projects = [
     category: "frontend",
     technologies: ["HTML", "CSS", "JavaScript"],
     demoHref: "/demos/web-style-guide/style-guide.html",
-    featured: true,
+    featured: false,
   },
   {
     slug: "ecommerce",
@@ -72,10 +93,11 @@ export const projects = [
     demoHref: "/demos/ecommerce/index.html",
     featured: true,
   },
-] as const satisfies Project[];
+] as const satisfies readonly ProjectDefinition[];
 
 export type ProjectSlug = (typeof projects)[number]["slug"];
+export type Project = Omit<ProjectDefinition, "slug"> & { slug: ProjectSlug };
 
-export function getProject(slug: string) {
+export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }

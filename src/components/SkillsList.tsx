@@ -1,15 +1,17 @@
-import { getTranslations } from "next-intl/server";
+import { getMessages } from "next-intl/server";
 
 type SkillGroup = { title: string; items: string[] };
 const groupKeys = ["web", "frameworks", "workflow"] as const;
+type SkillGroupKey = (typeof groupKeys)[number];
 
 export async function SkillsList() {
-  const t = await getTranslations("about");
+  const messages = await getMessages();
+  const skillGroups = messages.about.skills as Record<SkillGroupKey, SkillGroup>;
 
   return (
     <div className="skills-list">
       {groupKeys.map((key, index) => {
-        const group = t.raw(`skills.${key}`) as SkillGroup;
+        const group = skillGroups[key];
         return (
           <section className="skill-group" key={key}>
             <p className="skill-label">

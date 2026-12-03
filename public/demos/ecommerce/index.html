@@ -9,13 +9,13 @@
         <link rel="stylesheet" href="./resources/index.css">
         <script type="module" src="./resources/index.js" defer></script>
     </head>
-    <body>
+    <body class="storefront">
         <header>
             <div class="contact-info">
                 <div class="container d-flex top-nav align-center">
                     <ul>
                         <li class="phone"><a href="tel:+12-123-456-789"><i class="fa fa-phone"></i> +12 123-456 789</a></li>
-                        <li><a href="mailto:test-ecommerce@yoursite.com:"><span class="desktop"><i class="fa fa-envelope-o"></i> company@email.com</span></a></li>
+                        <li><a href="mailto:company@email.com"><span class="desktop"><i class="fa fa-envelope-o" aria-hidden="true"></i> company@email.com</span></a></li>
                     </ul>
                     <ul>
                         <!--<li><a href="#"><i class="fa fa-euro"></i><span> EUR</span></a></li>-->
@@ -32,7 +32,10 @@
                     </figure>
                     <div class="icons">
                         <ul>
-                            <li><div id="wish-ammount" class="ammount"></div><span id="wishBtn"><i class="fa fa-heart wishDropdown"></i><span class="desktop wishDropdown">&nbsp;&nbsp; Wishlist</span>
+                            <li><div id="wish-ammount" class="ammount" aria-live="polite"></div><div id="wishBtn">
+                                <button class="header-action wishDropdown" type="button" aria-expanded="false" aria-label="Open wishlist">
+                                    <i class="fa fa-heart" aria-hidden="true"></i><span class="desktop">Wishlist</span>
+                                </button>
                                 <div class="wishlist-container">
                                     <div class="noProductsWish">
                                         There're no products to display!
@@ -40,18 +43,17 @@
                                     <div class="wishlist-wrapper">
                                         <div class="wish-container">
                                         </div>
-                                        <a href="./404.html">
-                                            <button>
-                                                See more
-                                            </button>
-                                        </a>
+                                        <a class="dropdown-action wishlist-action" href="./404.html">See more</a>
                                     </div>
                                 </div>
                                 <div id="wishPopup" class="alert">
                                     <span>NameOfProduct has been added to Wishlist</span>
                                 </div>
-                            </span></li>
-                            <li><div id="cart-ammount" class="ammount"></div><span id="cartBtn"><i class="fa fa-cart-arrow-down cartDropdown"></i><span class="desktop cartDropdown">&nbsp;&nbsp; Your Cart</span>
+                            </div></li>
+                            <li><div id="cart-ammount" class="ammount" aria-live="polite"></div><div id="cartBtn">
+                                <button class="header-action cartDropdown" type="button" aria-expanded="false" aria-label="Open cart">
+                                    <i class="fa fa-cart-arrow-down" aria-hidden="true"></i><span class="desktop">Your Cart</span>
+                                </button>
                                 <div class="cart-container">
                                     <div class="noProducts">
                                         There're no products to display!
@@ -63,17 +65,13 @@
                                             <span>0</span> item(s) selected
                                             <p class="subtotal">SUBTOTAL: <span>0.00</span>€</p>
                                         </div>
-                                        <a href="./checkout.html">
-                                            <button>
-                                                Checkout
-                                            </button>
-                                        </a>
+                                        <a class="dropdown-action" href="./checkout.html">Checkout</a>
                                     </div>
                                 </div>
                                 <div id="cartPopup" class="alert">
                                     <span>NameOfProduct has been added to your cart</span>
                                 </div>
-                            </span></li>
+                            </div></li>
                         </ul>
                     </div>
                 </div>
@@ -81,7 +79,9 @@
 
             <div class="bottom-nav">
                 <div class="container">
-                    <img id="mobile-btn" src="./resources/img/menu.png" alt="menu">
+                    <button id="mobile-btn" type="button" aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false">
+                        <img src="./resources/img/menu.png" alt="">
+                    </button>
                     <nav id="mobileMenu">
                         <ul>
                             <li class="mobile-active"><a class="menu active" href="index.html">Home</a></li>
@@ -104,7 +104,7 @@
                                 <p>Laptop Collection</p>
                                 <p><span>SHOP NOW <i class="fa fa-arrow-circle-right"></i></span></p>
                                 <figure>
-                                    <img src="./resources/img/laptp[.png" alt="">
+                                    <img src="./resources/img/laptp[.png" alt="Laptop computer">
                                 </figure>
                             </a>
                         </div>
@@ -115,7 +115,7 @@
                                 <p>Accessories</p>
                                 <p><span>SHOP NOW <i class="fa fa-arrow-circle-right"></i></span></p>
                                 <figure>
-                                    <img src="./resources/img/headphone.png" alt="">
+                                    <img src="./resources/img/headphone.png" alt="Over-ear headphones">
                                 </figure>
                             </a>
                         </div>
@@ -126,7 +126,7 @@
                                 <p>Cameras</p>
                                 <p><span>SHOP NOW <i class="fa fa-arrow-circle-right"></i></span></p>
                                 <figure>
-                                    <img src="./resources/img/camera.png" alt="">
+                                    <img src="./resources/img/camera.png" alt="Digital camera">
                                 </figure>
                             </a>
                         </div>
@@ -137,7 +137,7 @@
                                 <p>Phones</p>
                                 <p><span>SHOP NOW <i class="fa fa-arrow-circle-right"></i></span></p>
                                 <figure>
-                                    <img src="./resources/img/phone.png" alt="">
+                                    <img src="./resources/img/phone.png" alt="Smartphone">
                                 </figure>
                             </a>
                         </div>
@@ -146,19 +146,19 @@
             </section>
             <section class="divider">
                 <div class="container d-flex btns">
-                        <button id="dispList">List</button>
-                        <button id="dispGrid">Grid</button>
+                        <button id="dispList" type="button" aria-pressed="false">List</button>
+                        <button id="dispGrid" type="button" aria-pressed="true">Grid</button>
                 </div>
             </section>
             
             <section class="searchbar">
                 <div class="container d-flex searchNav" autocomplete="off">
                     <div class="search">
-                        <div class="icon"></div>
+                        <button class="icon" type="button" aria-label="Open product search" aria-expanded="false"></button>
                         <div class="input">
-                            <input type="text" placeholder="Search" id="mySearch">
+                            <input type="search" placeholder="Search products" id="mySearch" aria-label="Search products">
                         </div>
-                        <span class="clear"></span>
+                        <button class="clear" type="button" aria-label="Clear search"></button>
                     </div>
                 </div>
             </section>
@@ -169,7 +169,7 @@
             </section>
             <section class="divider">
                 <div class="container d-flex btns">
-                        <a href="#container"><button id="showAll">Show All</button></a>
+                        <button id="showAll" type="button">Show All Products</button>
                 </div>
             </section>
         </main>

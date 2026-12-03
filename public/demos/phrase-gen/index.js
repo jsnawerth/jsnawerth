@@ -85,9 +85,9 @@ const generateAll = ()=>{
   let quote = quotes[Math.floor(Math.random()*quotes.length)]; //choose one quote randomly from the array.
   let snack = food[Math.floor(Math.random()*food.length)];//choose one snack randomly from the array.
     
-  document.getElementById("number").innerHTML = number
-  document.getElementById("quote").innerHTML = quote
-  document.getElementById("snack").innerHTML = snack
+  document.getElementById("number").textContent = number
+  document.getElementById("quote").textContent = quote
+  document.getElementById("snack").textContent = snack
 }
 
 

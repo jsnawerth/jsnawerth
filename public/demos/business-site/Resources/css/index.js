@@ -1,19 +1,30 @@
 const menuBox = document.getElementById('menu');
 const menuList = document.getElementById('list-menu');
 
-function toggleMenu() {  
-    if(menuList.style.display == "flex") { // if is menuBox displayed, hide it
-      menuList.style.display = "none";
-    }
-    else { // if is menuBox hidden, display it
-      menuList.style.display = "flex";
-    }
+function setMenuOpen(isOpen) {
+  menuList.classList.toggle('is-open', isOpen);
+  menuList.setAttribute('aria-hidden', String(!isOpen));
+  menuBox.setAttribute('aria-expanded', String(isOpen));
+  menuBox.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+}
+
+menuBox.addEventListener('click', function () {
+  setMenuOpen(menuBox.getAttribute('aria-expanded') !== 'true');
+});
+
+menuList.addEventListener('click', function (event) {
+  if (event.target.closest('a')) setMenuOpen(false);
+});
+
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape' && menuBox.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    menuBox.focus();
   }
+});
 
-menuBox.addEventListener('click', toggleMenu);
-
-[].forEach.call(document.querySelectorAll('.nav-mobile'), function (el) {
-    el.addEventListener('click', toggleMenu);
-    });
+window.matchMedia('(min-width: 861px)').addEventListener('change', function (event) {
+  if (event.matches) setMenuOpen(false);
+});
 
     

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
+import { homeSections, type HomeSectionId } from "@/data/homeSections";
 import { routing, type Locale } from "@/i18n/routing";
 
 const localeNames: Record<Locale, string> = { en: "EN", it: "IT", es: "ES" };
@@ -70,8 +71,42 @@ export function SiteNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHomeSection, setActiveHomeSection] = useState<HomeSectionId | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
+  const activeHomeNavigationKey = homeSections.find(
+    (section) => section.key === activeHomeSection,
+  )?.navigationKey;
+
+  useEffect(() => {
+    if (pathname !== "/" || !("IntersectionObserver" in window)) return;
+
+    const observedSections = homeSections
+      .map((section) => ({
+        section,
+        element: document.getElementById(section.anchor),
+      }))
+      .filter(
+        (entry): entry is typeof entry & { element: HTMLElement } =>
+          entry.element instanceof HTMLElement,
+      );
+    const sectionByAnchor = new Map<string, HomeSectionId>(
+      observedSections.map(({ section }) => [section.anchor, section.key]),
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const activeEntry = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((left, right) => left.boundingClientRect.top - right.boundingClientRect.top)[0];
+        const section = activeEntry && sectionByAnchor.get(activeEntry.target.id);
+        if (section) setActiveHomeSection(section);
+      },
+      { rootMargin: "-18% 0px -70% 0px", threshold: 0 },
+    );
+
+    observedSections.forEach(({ element }) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -114,7 +149,10 @@ export function SiteNav() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="site-header">
+    <header
+      className={`site-header${pathname === "/" ? " site-header--home" : ""}`}
+      data-home-section={pathname === "/" ? activeHomeSection ?? "hero" : undefined}
+    >
       <div className="nav-inner container">
         <Link className="wordmark" href="/" aria-label="Jerry Nawerth" onClick={closeMenu}>
           JSNV<span>.</span>
@@ -124,7 +162,15 @@ export function SiteNav() {
             <Link
               key={item.key}
               href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
+              aria-current={
+                pathname === "/"
+                  ? activeHomeNavigationKey === item.key
+                    ? "location"
+                    : undefined
+                  : pathname === item.href
+                    ? "page"
+                    : undefined
+              }
               style={{ ["--nav-index" as string]: index }}
             >
               {t(item.key)}

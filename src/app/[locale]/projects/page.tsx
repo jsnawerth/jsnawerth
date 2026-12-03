@@ -5,6 +5,7 @@ import { ProjectCatalog, type LocalizedProject } from "@/components/ProjectCatal
 import { projects } from "@/data/projects";
 import { isLocale, routing } from "@/i18n/routing";
 import { createPageMetadata } from "@/lib/metadata";
+import "./explorer.css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -45,33 +46,25 @@ export default async function ProjectsPage({
     return {
       ...project,
       copy: {
-        ...copy,
+        title: copy.title,
+        alt: copy.alt,
+        summary: copy.summary,
         category: t(project.category),
-        kind: t("showcase"),
-        status: t("complete"),
-        technologyLabel: t("builtWith"),
-        caseStudy: t("caseStudy"),
-        liveDemo: t("liveDemo"),
-        openNewTab: t("openNewTab"),
       },
     };
   });
 
   return (
-    <main id="main-content" className="container page-top projects-page page-enter">
-      <header className="page-heading">
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h1>{t("title")}</h1>
-        <p>{t("description")}</p>
-      </header>
+    <main id="main-content" className="project-wheel-page">
       <ProjectCatalog
         projects={localizedProjects}
-        filters={{
-          all: t("all"),
-          frontend: t("frontend"),
-          business: t("business"),
-          label: t("filterLabel"),
-        }}
+        label={t("title")}
+        description={t("description")}
+        previous={t("previousProject")}
+        next={t("nextProject")}
+        caseStudy={t("caseStudy")}
+        liveDemo={t("liveDemo")}
+        openNewTab={t("openNewTab")}
       />
     </main>
   );

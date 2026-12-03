@@ -6,9 +6,6 @@ if(document.getElementById('container')){
   setSearchFunctionality('container');
 }
 
-//======== Adds border to card product when hovering over button area =============//
-import { hoverbuttons } from './help-functions/helperFuntions.js';
-
 //============= Import function to add products to wishlist ======================//
 import { addProductToWishlistIfNotExists } from './help-functions/helperFuntions.js';
 
@@ -53,7 +50,6 @@ fetch('./resources/products.json')
   if(isNaN(wishNum)){
     wishNum = 0;
   }
-  hoverbuttons();
   if(wishNum === 0){
     wishlistContainer.style.display = '';
     wishlist.style.display = '';
@@ -65,10 +61,16 @@ fetch('./resources/products.json')
       const product = event.target.closest('.product');
       if(button.classList.contains('fa-heart-o')){
         button.classList.replace('fa-heart-o', 'fa-heart')
+        button.setAttribute('aria-pressed', 'true');
+        button.setAttribute('aria-label', `Remove ${product.querySelector('.p-name').textContent} from wishlist`);
+        button.title = 'Remove from wishlist';
         wishNum = addProductToWishlistIfNotExists(product, wishlistContainer, wishNum);
         wishlistContainer.style.display = 'block';
       }else{
         button.classList.replace('fa-heart', 'fa-heart-o')
+        button.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-label', `Add ${product.querySelector('.p-name').textContent} to wishlist`);
+        button.title = 'Add to wishlist';
         wishNum = addProductToWishlistIfNotExists(product, wishlistContainer, wishNum);
       }
       if(wishNum > 0){
@@ -97,6 +99,8 @@ fetch('./resources/products.json')
         if (existingItemName === productName.textContent) {
           const wishBtn = productName.closest('.productItem').querySelector('.heart')
           wishBtn.classList.replace('fa-heart-o', 'fa-heart')
+          wishBtn.setAttribute('aria-pressed', 'true');
+          wishBtn.setAttribute('aria-label', `Remove ${productName.textContent} from wishlist`);
         }
       })
     })
@@ -107,7 +111,9 @@ fetch('./resources/products.json')
   addButtonList.forEach(button => {
     button.addEventListener('click', (event) => {
       const product = event.target.closest('.product');
-      addProduct(product);
+      if (product) {
+        addProduct(product);
+      }
     }); 
   });
 

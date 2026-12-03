@@ -10,6 +10,8 @@ const buildProducts = (productsData) => {
       const figure = document.createElement('figure');
       const img = document.createElement('img');
       img.src = item.product.image;
+      img.alt = item.product.name;
+      img.loading = 'lazy';
       figure.appendChild(img);
       productItem.appendChild(figure);
       
@@ -25,6 +27,7 @@ const buildProducts = (productsData) => {
       price.textContent = item.product.price;
       const button = document.createElement('button');
       button.classList.add('add', 'btn-list');
+      button.type = 'button';
       button.textContent = item.product.button;
       descriptionList.appendChild(category);
       descriptionList.appendChild(name);
@@ -32,12 +35,12 @@ const buildProducts = (productsData) => {
       descriptionList.appendChild(button);
       productItem.appendChild(descriptionList);
       
-      const wishBtn = document.createElement('i');
+      const wishBtn = document.createElement('button');
       wishBtn.classList.add('fa', 'fa-heart-o', 'heart', 'wishBtn');
-      const wishlist = document.createElement('p');
-      wishlist.classList.add('wishlist');
-      wishlist.textContent = 'Add to Wishlist';
-      wishBtn.appendChild(wishlist);
+      wishBtn.type = 'button';
+      wishBtn.setAttribute('aria-label', `Add ${item.product.name} to wishlist`);
+      wishBtn.setAttribute('aria-pressed', 'false');
+      wishBtn.title = 'Add to wishlist';
       productItem.appendChild(wishBtn);
       
       /*const cartBtn = document.createElement('i');
@@ -54,6 +57,7 @@ const buildProducts = (productsData) => {
       btn.classList.add('btn');
       const addBtn = document.createElement('button');
       addBtn.classList.add('add');
+      addBtn.type = 'button';
       addBtn.textContent = item.product.button;
       btn.appendChild(addBtn);
       product.appendChild(btn);
