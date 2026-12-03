@@ -78,8 +78,8 @@
 
 ## Portfolio development and deployment
 
-This portfolio uses Next.js App Router, TypeScript, Tailwind CSS, and next-intl. Install
-dependencies with `npm install`, then start the development server with `npm run dev`. Before
+This portfolio uses Next.js App Router, TypeScript, Tailwind CSS, and next-intl. Use Node.js
+24.19.0 (specified in `.nvmrc`), install dependencies with `npm install`, then start the development server with `npm run dev`. Before
 publishing, run `npm run lint`, `npm run typecheck`, and `npm run build`.
 
 The portfolio is available in English, Italian, and Spanish under `/en`, `/it`, and `/es`.
@@ -98,6 +98,8 @@ On Netlify, use the repository root as the base directory and `npm run build` as
 command. Leave the publish directory unset so Netlify can use its Next.js runtime. Netlify's
 `URL` environment variable supplies the canonical origin at build time. Set `NEXT_PUBLIC_SITE_URL`
 to override it when needed, especially for custom domains or local production checks.
+The build configuration requests Node.js 24.19.0. If a `NODE_VERSION` environment variable is
+set in Netlify's UI, update or remove it so it does not override the repository setting.
 
 ### Repository structure
 
