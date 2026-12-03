@@ -1,0 +1,152 @@
+{
+  "ritmo-academy": {
+    "sections": [
+      {
+        "label": "El proyecto",
+        "heading": "Del estudio de baile a la plataforma digital.",
+        "paragraphs": [
+          "Ritmo Academy une mi experiencia en la danza con mi trabajo como desarrollador. El proyecto explora cómo trasladar la energía y la estructura de una clase de baile a un entorno online.",
+          "La experiencia presenta estilos y niveles antes de dar paso a un espacio personal con clases y programas organizados en torno al recorrido de cada estudiante."
+        ],
+        "gallery": true
+      },
+      {
+        "label": "La experiencia",
+        "heading": "Un camino más personal hacia la danza.",
+        "paragraphs": [
+          "El registro recoge preferencias de baile y el panel reúne clases, programas y ajustes de la cuenta en un mismo lugar. Los datos de progreso vinculan el aprendizaje con la cuenta del estudiante.",
+          "La localización en español, italiano e inglés acompaña la experiencia en distintos idiomas y tamaños de pantalla."
+        ]
+      },
+      {
+        "label": "La plataforma",
+        "heading": "Una base creada para aprender.",
+        "paragraphs": [
+          "El App Router de Next.js y React organizan la interfaz y las rutas de la aplicación, con TypeScript y Tailwind CSS como apoyo para el frontend. Supabase y PostgreSQL aportan la base de datos para cuentas y contenido formativo.",
+          "La aplicación incluye flujos de acceso con credenciales y proveedores sociales, gestión de suscripciones e integración del checkout de Stripe, junto con la integración de medios de Cloudflare."
+        ]
+      }
+    ]
+  },
+  "il-glicine": {
+    "sections": [
+      {
+        "label": "La idea",
+        "heading": "La artesanía llega a la pantalla.",
+        "paragraphs": [
+          "Este proyecto independiente lleva la atmósfera de una pastelería y cafetería a un espacio digital acogedor. Los detalles botánicos, los tonos suaves y las imágenes dan protagonismo a los productos.",
+          "El objetivo es sencillo: ayudar a descubrir las especialidades, explorar el menú y encontrar información práctica sin perder el carácter del lugar."
+        ],
+        "gallery": true
+      },
+      {
+        "label": "La experiencia",
+        "heading": "Una invitación a descubrir.",
+        "paragraphs": [
+          "Un menú digital dedicado organiza los productos por categorías y permite buscarlos. La página principal conecta la historia y las especialidades con los datos de contacto, las indicaciones y un mapa opcional.",
+          "React, TypeScript y Tailwind CSS dan forma a una interfaz adaptable, con animaciones que respetan las preferencias de movimiento reducido."
+        ]
+      }
+    ]
+  },
+  "buzzoni": {
+    "sections": [
+      {
+        "label": "La idea",
+        "heading": "Claridad para un oficio de precisión.",
+        "paragraphs": [
+          "Este proyecto independiente para Officina Autoriparazioni Buzzoni Alfio presenta la experiencia del taller mediante un lenguaje visual directo. Los detalles mecánicos y los tonos industriales enmarcan la información.",
+          "Servicios, imágenes del taller y datos de contacto se reúnen en un recorrido único y accesible."
+        ],
+        "gallery": true
+      },
+      {
+        "label": "La experiencia",
+        "heading": "Cada cosa en su sitio.",
+        "paragraphs": [
+          "Los visitantes pueden explorar los servicios, encontrar indicaciones o llamar al taller. En pantallas pequeñas, una barra de llamada mantiene el contacto al alcance.",
+          "La interfaz, creada con React, TypeScript y Tailwind CSS, se adapta a distintos dispositivos sin perder claridad."
+        ]
+      }
+    ]
+  },
+  "ecommerce": {
+    "sections": [
+      {
+        "label": "El reto",
+        "heading": "Una mejor forma de explorar.",
+        "paragraphs": [
+          "Este ejercicio de frontend convierte una selección de productos electrónicos en un catálogo navegable. El foco está en facilitar la búsqueda y mantener las elecciones a mano."
+        ],
+        "highlights": ["Filtros por categoría y búsqueda", "Vistas de cuadrícula y lista", "Lista de deseos"]
+      },
+      {
+        "label": "El enfoque",
+        "heading": "De la selección a un checkout simulado.",
+        "paragraphs": [
+          "Los módulos de JavaScript muestran productos a partir de datos JSON y gestionan un carrito guardado en localStorage. Se pueden modificar cantidades y completar un formulario de checkout en el frontend, sin procesar pagos."
+        ]
+      }
+    ]
+  },
+  "business-site": {
+    "sections": [
+      {
+        "label": "La idea",
+        "heading": "El café nos une.",
+        "paragraphs": [
+          "Cojones es un concepto de cafetería inspirado en el placer de compartir un café. Fotografías de productos, menú y perfiles del equipo crean una presentación acogedora.",
+          "La página, creada con HTML, CSS y JavaScript, se adapta a pantallas pequeñas con navegación móvil e incluye el diseño de un formulario de contacto."
+        ]
+      }
+    ]
+  },
+  "responsive-club": {
+    "sections": [
+      {
+        "label": "La idea",
+        "heading": "Más allá del fairway.",
+        "paragraphs": [
+          "Buddy Golf Club es un concepto adaptable que presenta mucho más que un campo de golf. Alojamiento, gastronomía, descanso y eventos acompañan la experiencia deportiva.",
+          "Una estructura por secciones y la navegación móvil reúnen las distintas facetas del club mediante HTML, CSS y JavaScript."
+        ]
+      }
+    ]
+  },
+  "colmar-academy": {
+    "sections": [
+      {
+        "label": "El concepto",
+        "heading": "Diseñado para descubrir.",
+        "paragraphs": [
+          "Colmar Academy es un ejercicio de página educativa que presenta la vida en el campus y las áreas de estudio mediante una jerarquía visual clara.",
+          "Creada con HTML y CSS, combina información de orientación, categorías de cursos y una muestra de proyectos con vídeo, adaptándose a distintos tamaños de pantalla."
+        ]
+      }
+    ]
+  },
+  "web-style-guide": {
+    "sections": [
+      {
+        "label": "El concepto",
+        "heading": "El lenguaje del diseño.",
+        "paragraphs": [
+          "Spectrum es una referencia interactiva de los elementos de una identidad visual: colores, degradados, tipografías y estilos de texto.",
+          "Los controles de JavaScript permiten alternar entre los formatos HEX, RGB y HSL y explorar los temas claro y oscuro. HTML y CSS estructuran y presentan los ejemplos."
+        ]
+      }
+    ]
+  },
+  "phrase-generator": {
+    "sections": [
+      {
+        "label": "El experimento",
+        "heading": "Un poco de inspiración inesperada.",
+        "paragraphs": [
+          "Inspire es un pequeño experimento para el navegador construido alrededor de la sorpresa. Un solo botón combina un número aleatorio, una sugerencia de aperitivo y una cita.",
+          "La interacción es deliberadamente sencilla: HTML y CSS enmarcan la experiencia, mientras JavaScript selecciona una nueva combinación."
+        ]
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   useRef,
   type CSSProperties,
@@ -9,7 +9,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import type { Project } from "@/data/projects";
+import { getProjectCover, type Project } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
 import { ProjectIndicator } from "./ProjectIndicator";
 import { useProjectTransition } from "./ProjectTransitionProvider";
@@ -39,6 +39,7 @@ export function ProjectCatalog({
   next,
   caseStudy,
   liveDemo,
+  liveWebsite,
   openNewTab,
 }: {
   projects: LocalizedProject[];
@@ -48,9 +49,11 @@ export function ProjectCatalog({
   next: string;
   caseStudy: string;
   liveDemo: string;
+  liveWebsite: string;
   openNewTab: string;
 }) {
   const t = useTranslations("projects");
+  const locale = useLocale();
   const stage = useRef<HTMLElement>(null);
   const { handleLinkClick, consumeReturnSlug } = useProjectTransition();
   const { center, settled, controller } = useProjectWheel(
@@ -169,6 +172,7 @@ export function ProjectCatalog({
           <div className="project-wheel-image-mask">
             {slots.map((logical) => {
               const project = projects[projectIndex(logical, count)];
+              const image = getProjectCover(project);
               const interactive = logical === settled;
               return (
                 <div
@@ -181,8 +185,9 @@ export function ProjectCatalog({
                   style={slotStyle(logical)}
                 >
                   <Image
-                    src={project.image}
-                    alt={interactive ? project.copy.alt : ""}
+                    src={image.src}
+                    style={{ objectPosition: image.objectPosition }}
+                    alt={interactive ? (image.alt?.[locale] ?? project.copy.alt) : ""}
                     fill
                     loading="eager"
                     fetchPriority={logical === center ? "high" : "auto"}
@@ -263,7 +268,7 @@ export function ProjectCatalog({
                 {caseStudy} <span aria-hidden="true">↗</span>
               </Link>
               <a href={current.demoHref} target="_blank" rel="noreferrer">
-                {liveDemo} <span aria-hidden="true">↗</span><span className="sr-only"> ({openNewTab})</span>
+                {current.linkType === "website" ? liveWebsite : liveDemo} <span aria-hidden="true">↗</span><span className="sr-only"> ({openNewTab})</span>
               </a>
             </div>
           </div>

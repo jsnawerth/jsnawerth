@@ -5,11 +5,13 @@ import { DigitalPortrait } from "@/components/DigitalPortrait";
 import { ClosingContactHero } from "@/components/ClosingContactHero";
 import { MagneticLink } from "@/components/MagneticLink";
 import { FeaturedProjectGallery } from "@/components/FeaturedProjectGallery";
+import { ExpertiseSection } from "@/components/ExpertiseSection";
 import { Reveal } from "@/components/Reveal";
 import { SectionIndex } from "@/components/SectionIndex";
-import { projects } from "@/data/projects";
+import { getProject, projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { getHomeSectionAnchor } from "@/data/homeSections";
+import { expertiseDisciplines } from "@/data/expertise";
 import { isLocale, routing } from "@/i18n/routing";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -36,11 +38,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       category: projectsT(project.category),
     },
   }));
-  const expertise = t.raw("expertiseItems") as {
-    number: string;
-    title: string;
-    description: string;
-  }[];
+  const expertise = expertiseDisciplines.map((discipline) => ({
+    ...discipline,
+    copy: messages.home.expertiseItems[discipline.id],
+    projectLinks: discipline.projects.map((slug) => ({
+      slug,
+      title: getProject(slug)?.fullTitle ?? messages.projects.items[slug].title,
+    })),
+  }));
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -91,6 +96,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             previous={t("previousProject")}
             next={t("nextProject")}
             liveDemo={projectsT("liveDemo")}
+            liveWebsite={projectsT("liveWebsite")}
             openNewTab={projectsT("openNewTab")}
           />
           <div className='container'>
@@ -105,39 +111,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        <section
-          className='expertise-section section-space indexed-section'
-          id={getHomeSectionAnchor("expertise")}
-        >
-          <SectionIndex section="expertise" />
-          <div className='container expertise-layout'>
-            <Reveal className='expertise-heading'>
-              <p className='eyebrow'>{t("expertiseEyebrow")}</p>
-              <h2 className='section-heading'>{t("expertiseTitle")}</h2>
-              <p>{t("expertiseDescription")}</p>
-            </Reveal>
-            <div className='expertise-list'>
-              {expertise.map((item) => (
-                <Reveal
-                  className='expertise-item'
-                  key={item.number}
-                >
-                  <span className='expertise-number'>{item.number}</span>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-                  <span
-                    className='expertise-arrow'
-                    aria-hidden='true'
-                  >
-                    ↗
-                  </span>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ExpertiseSection
+          items={expertise}
+          eyebrow={t("expertiseEyebrow")}
+          title={t("expertiseTitle")}
+          description={t("expertiseDescription")}
+          relatedLabel={t("expertiseRelated")}
+          portfolioLabel={t("expertisePortfolio")}
+          aboutLabel={t("expertiseAbout")}
+        />
 
         <section
           className='about-preview section-space indexed-section'

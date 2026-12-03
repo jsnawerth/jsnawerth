@@ -1,6 +1,7 @@
 "use client";
 
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   createContext,
   useCallback,
@@ -35,6 +36,7 @@ type ActiveTransition = {
   timeline?: gsap.core.Timeline;
   observer?: MutationObserver;
   timeout?: number;
+  resumeSource?: () => void;
 };
 
 type ProjectTransitionContextValue = {
@@ -77,6 +79,7 @@ function cleanupTransition(transition: ActiveTransition) {
   window.clearTimeout(transition.timeout);
   transition.observer?.disconnect();
   transition.timeline?.kill();
+  transition.resumeSource?.();
   if (transition.source.isConnected) {
     transition.source.style.visibility = transition.sourceVisibility;
     delete transition.sourceController.dataset.projectTransitioning;
@@ -127,39 +130,9 @@ async function waitForStableRect(element: HTMLElement) {
   return null;
 }
 
-function createTransitionFrame(source: HTMLElement) {
-  const sourceImage = source.querySelector("img");
-  if (!sourceImage || !sourceImage.complete || !sourceImage.naturalWidth) return null;
-
-  const rect = source.getBoundingClientRect();
-  if (rect.width < 1 || rect.height < 1) return null;
-
-  const sourceStyle = getComputedStyle(source);
+function createImageLayer(sourceImage: HTMLImageElement) {
   const imageStyle = getComputedStyle(sourceImage);
-  const radius = sourceStyle.borderTopLeftRadius;
-  const scaleRadius = source.hasAttribute("data-project-transition-scale-radius");
-  const scaleX = source.offsetWidth ? rect.width / source.offsetWidth : 1;
-  const scaleY = source.offsetHeight ? rect.height / source.offsetHeight : 1;
-  const scaledRadius =
-    scaleRadius && /^\d+(?:\.\d+)?px$/.test(radius)
-      ? `${Number.parseFloat(radius) * Math.min(scaleX, scaleY)}px`
-      : sourceStyle.borderRadius;
-  const frame = document.createElement("div");
   const image = sourceImage.cloneNode(false) as HTMLImageElement;
-  frame.setAttribute("aria-hidden", "true");
-  frame.style.cssText = [
-    "position:fixed",
-    `left:${rect.left}px`,
-    `top:${rect.top}px`,
-    `width:${rect.width}px`,
-    `height:${rect.height}px`,
-    `border-radius:${scaledRadius}`,
-    "overflow:hidden",
-    "pointer-events:none",
-    "z-index:10000",
-    `background:${sourceStyle.backgroundColor}`,
-    "will-change:left,top,width,height,border-radius",
-  ].join(";");
   image.removeAttribute("srcset");
   image.removeAttribute("sizes");
   image.src = sourceImage.currentSrc || sourceImage.src;
@@ -174,8 +147,52 @@ function createTransitionFrame(source: HTMLElement) {
     `object-position:${imageStyle.objectPosition}`,
     "transform:none",
   ].join(";");
-  frame.append(image);
+  return image;
+}
+
+function createTransitionFrame(source: HTMLElement) {
+  const sourceImage = source.querySelector("img");
+  if (!sourceImage || !sourceImage.complete || !sourceImage.naturalWidth) return null;
+
+  const rect = source.getBoundingClientRect();
+  if (rect.width < 1 || rect.height < 1) return null;
+
+  const sourceStyle = getComputedStyle(source);
+  const radius = sourceStyle.borderTopLeftRadius;
+  const scaleRadius = source.hasAttribute("data-project-transition-scale-radius");
+  const scaleX = source.offsetWidth ? rect.width / source.offsetWidth : 1;
+  const scaleY = source.offsetHeight ? rect.height / source.offsetHeight : 1;
+  const scaledRadius =
+    scaleRadius && /^\d+(?:\.\d+)?px$/.test(radius)
+      ? `${Number.parseFloat(radius) * Math.min(scaleX, scaleY)}px`
+      : sourceStyle.borderRadius;
+  const frame = document.createElement("div");
+  frame.setAttribute("aria-hidden", "true");
+  frame.style.cssText = [
+    "position:fixed",
+    `left:${rect.left}px`,
+    `top:${rect.top}px`,
+    `width:${rect.width}px`,
+    `height:${rect.height}px`,
+    `border-radius:${scaledRadius}`,
+    "overflow:hidden",
+    "pointer-events:none",
+    "z-index:10000",
+    `background:${sourceStyle.backgroundColor}`,
+    "will-change:left,top,width,height,border-radius",
+  ].join(";");
+  frame.append(createImageLayer(sourceImage));
   return frame;
+}
+
+function suspendNextProject(source: HTMLElement) {
+  const section = source.closest<HTMLElement>(".case-study-next");
+  if (!section) return undefined;
+  const triggers = ScrollTrigger.getAll().filter((trigger) => trigger.trigger === section);
+  triggers.forEach((trigger) => trigger.disable(false));
+  return () => {
+    if (section.isConnected) triggers.forEach((trigger) => trigger.enable(false));
+  };
 }
 
 function getExitElements(source: HTMLElement) {
@@ -229,6 +246,11 @@ function waitForDestination(transition: ActiveTransition) {
     const check = () => {
       const destination = getDestinationImage(transition.slug);
       if (!destination) return false;
+      if (transition.destinationImage !== destination.image) {
+        transition.destinationImage = destination.image;
+        transition.destinationVisibility = destination.image.style.visibility;
+        destination.image.style.visibility = "hidden";
+      }
       if (destination.image.complete) {
         finish(destination.image.naturalWidth ? destination : null);
         return true;
@@ -310,6 +332,7 @@ export function ProjectTransitionProvider({ children }: { children: ReactNode })
           request.source.closest<HTMLElement>(".project-wheel") ?? request.source,
         sourceVisibility: sourceStyle,
         animatedElements: getExitElements(request.source),
+        resumeSource: suspendNextProject(request.source),
       };
       active.current = transition;
       document.documentElement.dataset.projectTransition = "active";
@@ -366,25 +389,53 @@ export function ProjectTransitionProvider({ children }: { children: ReactNode })
       return;
     }
 
+    window.clearTimeout(transition.timeout);
+    transition.timeout = undefined;
+    scrollToTopImmediately();
     void waitForDestination(transition).then(async (destination) => {
       if (active.current !== transition) return;
       if (!destination) {
+        console.warn(`Project transition destination image was unavailable for "${transition.slug}".`);
         cleanupTransition(transition);
         active.current = null;
         return;
       }
 
-      transition.destinationImage = destination.image;
-      transition.destinationVisibility = destination.image.style.visibility;
-      destination.image.style.visibility = "hidden";
-      scrollToTopImmediately();
+      const destinationLayer = createImageLayer(destination.image);
+      let decodeTimeout: number | undefined;
+      try {
+        await Promise.race([
+          destinationLayer.decode(),
+          new Promise<never>((_, reject) => {
+            decodeTimeout = window.setTimeout(() => reject(new Error("Image decoding timed out")), 4200);
+          }),
+        ]);
+      } catch (error) {
+        console.warn("Project transition image could not be decoded:", error);
+        if (active.current === transition) {
+          cleanupTransition(transition);
+          active.current = null;
+        }
+        return;
+      } finally {
+        window.clearTimeout(decodeTimeout);
+      }
+      if (active.current !== transition) return;
       const targetRect = await waitForStableRect(destination.element);
       if (active.current !== transition) return;
       if (!targetRect || targetRect.width < 1 || targetRect.height < 1) {
+        console.warn(`Project transition destination could not be measured for "${transition.slug}".`);
         cleanupTransition(transition);
         active.current = null;
         return;
       }
+
+      destinationLayer.style.opacity = "0";
+      destinationLayer.style.maskImage =
+        "linear-gradient(to right, #000 0%, #000 40%, transparent 60%, transparent 100%)";
+      destinationLayer.style.maskSize = "250% 100%";
+      destinationLayer.style.maskPosition = "100% 0%";
+      transition.frame.append(destinationLayer);
 
       const title =
         document.getElementById("project-hero-title") ??
@@ -425,6 +476,12 @@ export function ProjectTransitionProvider({ children }: { children: ReactNode })
           ease: "power3.inOut",
         },
         0,
+      );
+      timeline.to(destinationLayer, { opacity: 1, duration: 0.1, ease: "none" }, 0.15);
+      timeline.to(
+        destinationLayer,
+        { maskPosition: "0% 0%", duration: 0.5, ease: "power1.inOut" },
+        0.15,
       );
       if (revealElements.length) {
         timeline.to(

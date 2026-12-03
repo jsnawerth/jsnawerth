@@ -2,6 +2,7 @@
 
 import type { FormEvent } from "react";
 import type { Locale } from "@/i18n/routing";
+import { siteConfig } from "@/data/site";
 
 export function ContactForm({
   locale,
@@ -29,7 +30,7 @@ export function ContactForm({
     <div className="contact-form-column">
       <form
         className="contact-form"
-        action="https://formsubmit.co/infoempower.nawerth@gmail.com"
+        action={`https://formsubmit.co/${siteConfig.email}`}
         method="POST"
         onSubmit={setSuccessRedirect}
       >

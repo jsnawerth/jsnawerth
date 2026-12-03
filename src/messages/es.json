@@ -38,35 +38,40 @@
     "role": "Desarrollador Full Stack",
     "downloadCv": "Descargar CV",
     "scroll": "Desplázate para explorar",
-    "workEyebrow": "Proyectos destacados · 01—06",
+    "workEyebrow": "Proyectos destacados",
     "workTitle": "Una selección de lo que he creado.",
     "workDescription": "Pequeños experimentos y experiencias web completas, trabajados con atención desde la idea hasta el último detalle.",
     "allProjects": "Ver todos los proyectos",
     "featuredProject": "Proyecto destacado",
     "previousProject": "Proyecto destacado anterior",
     "nextProject": "Proyecto destacado siguiente",
-    "expertiseEyebrow": "Mi forma de trabajar",
-    "expertiseTitle": "Diseño con intención. Ingeniería rigurosa.",
-    "expertiseDescription": "Doy estructura a las ideas, cuido los detalles que importan y sigo aprendiendo en cada proyecto.",
-    "expertiseItems": [
-      { "number": "01", "title": "Interfaces cuidadas", "description": "Experiencias claras y adaptables, pensadas para las personas y el contenido." },
-      { "number": "02", "title": "Bases fiables", "description": "Marcado accesible, código mantenible y atención al rendimiento." },
-      { "number": "03", "title": "Aprendizaje continuo", "description": "Curiosidad y práctica para explorar herramientas y resolver problemas." }
-    ],
+    "expertiseEyebrow": "Especialidades",
+    "expertiseTitle": "Creativo por diseño. Técnico por naturaleza.",
+    "expertiseDescription": "Conecto diseño, tecnología y resolución de problemas para convertir ideas en experiencias digitales funcionales.",
+    "expertiseRelated": "Proyectos relacionados",
+    "expertisePortfolio": "Portfolio JSNV",
+    "expertiseAbout": "Mi enfoque",
+    "expertiseItems": {
+      "frontend": { "title": "Desarrollo frontend", "description": "Creo interfaces adaptables, accesibles e interactivas con tecnologías web modernas.", "technologies": ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"] },
+      "backend": { "title": "Backend e integraciones", "description": "Conecto interfaces con la lógica de la aplicación, bases de datos, autenticación y servicios externos.", "technologies": ["Supabase", "PostgreSQL", "Lógica de servidor", "API REST", "Autenticación", "Stripe"] },
+      "creative": { "title": "Desarrollo creativo", "description": "Combino diseño visual, movimiento e interacción para crear experiencias digitales distintivas.", "technologies": ["GSAP", "ScrollTrigger", "Diseño adaptable", "Interfaces interactivas", "UI/UX", "Transiciones de elementos compartidos"] },
+      "deployment": { "title": "Despliegue y flujo de trabajo", "description": "Llevo aplicaciones del desarrollo local a su publicación en la web.", "technologies": ["Git", "GitHub", "Cloudflare", "Netlify", "Herramientas de compilación"] },
+      "problemSolving": { "title": "IT y resolución de problemas", "description": "Desde aproximadamente 2022 ofrezco asistencia técnica remota, solución de problemas de software y apoyo en la configuración de dispositivos.", "technologies": ["Asistencia remota", "Resolución de problemas de software", "Configuración de dispositivos"] }
+    },
     "aboutEyebrow": "Un poco sobre mí",
     "aboutPortraitAlt": "Retrato digital de Jerry en wireframe, rodeado de fragmentos geométricos y código.",
     "aboutTitle": "La curiosidad se convirtió en oficio.",
     "aboutDescription": "Soy Jerry, desarrollador en Italia. Mi curiosidad por entender cómo funciona la tecnología se convirtió en una práctica activa de diseño y desarrollo web.",
-    "aboutLink": "Conoce mi forma de trabajar",
+    "aboutLink": "Más sobre mí",
     "contactEyebrow": "¿Tienes algo en mente?",
     "contactTitle": "CONECTEMOS.",
     "contactDescription": "Un proyecto, una oportunidad o una idea que merece explorarse.",
     "contactLink": "HABLEMOS"
   },
   "projects": {
-    "eyebrow": "Proyectos destacados · 01—06",
+    "eyebrow": "Proyectos destacados",
     "title": "Proyectos",
-    "description": "Una colección de proyectos web independientes y ejercicios de aprendizaje. Cada entrada enlaza a su demo original.",
+    "description": "Aplicaciones independientes, conceptos de sitios para negocios y ejercicios de desarrollo web.",
     "all": "Todos",
     "carousel": "carrusel",
     "previousProject": "Proyecto anterior",
@@ -78,12 +83,15 @@
     "resultsCount": "Proyectos mostrados: {count, plural, one {# proyecto} other {# proyectos}}",
     "frontend": "Frontend",
     "business": "Sitios para negocios",
+    "fullstack": "Aplicación full stack",
     "showcase": "Proyecto independiente",
     "projectSection": "Proyecto",
     "complete": "Demo terminada",
+    "independentProject": "Proyecto independiente",
     "caseStudy": "Ver proyecto",
     "explore": "Explorar",
     "liveDemo": "Abrir demo",
+    "liveWebsite": "Visitar sitio web",
     "sourceCode": "Código fuente",
     "nextProject": "Siguiente proyecto",
     "objective": "Objetivo",
@@ -103,58 +111,59 @@
     "builtWith": "Tecnologías",
     "notFound": "No se encontró este proyecto.",
     "items": {
+      "ritmo-academy": {
+        "title": "Ritmo",
+        "headline": "Aprender a través del movimiento.",
+        "summary": "Ritmo Academy es una aplicación full stack independiente para aprender baile en línea.",
+        "alt": "Página pública de Ritmo Academy sobre el aprendizaje de baile"
+      },
+      "il-glicine": {
+        "title": "Glicine",
+        "headline": "La tradición se encuentra con el sabor.",
+        "summary": "Pasticceria Il Glicine es un concepto de sitio web desarrollado de forma independiente.",
+        "alt": "Página de demostración de Pasticceria Il Glicine"
+      },
+      "buzzoni": {
+        "title": "Buzzoni",
+        "headline": "Impulsados por la precisión.",
+        "summary": "Un concepto independiente para Officina Autoriparazioni Buzzoni Alfio.",
+        "alt": "Página de demostración de Officina Autoriparazioni Buzzoni Alfio"
+      },
       "responsive-club": {
         "title": "Buddy",
         "headline": "Más allá del green.",
         "summary": "Un sitio adaptable para un club, con información sobre golf, gastronomía, alojamiento, eventos y ocio.",
-        "alt": "Vista previa del sitio Buddy Golf Club",
-        "overview": "Un concepto web con varias secciones para Buddy Golf Club, que reúne información sobre el campo, alojamiento, restaurante, zonas de descanso y eventos.",
-        "features": ["Diseño informativo adaptable", "Menú de navegación para móviles", "Secciones de golf, gastronomía, alojamiento, ocio y eventos"]
+        "alt": "Vista previa del sitio Buddy Golf Club"
       },
       "phrase-generator": {
         "title": "Inspire",
-        "headline": "Un poco de inspiración cada día.",
+        "headline": "Un poco de inspiraci?n inesperada.",
         "summary": "Un pequeño generador que combina un número de la suerte, una merienda y una cita inspiradora.",
-        "alt": "Vista previa del generador Daily Inspiration",
-        "overview": "Un sencillo ejercicio para navegador que genera un número, una sugerencia de merienda y una cita al pulsar un botón.",
-        "features": ["Generación aleatoria de números", "Selección aleatoria de merienda y cita", "Interacción con un solo botón"]
+        "alt": "Vista previa del generador Daily Inspiration"
       },
       "business-site": {
         "title": "Cojones",
         "headline": "El café nos une.",
         "summary": "Un concepto de web para una cafetería con productos, equipo, contacto y navegación adaptable.",
-        "alt": "Vista previa del sitio Cojones Caffè",
-        "overview": "Un concepto de página única para una cafetería, con una presentación de productos, perfiles del equipo y una sección de contacto.",
-        "features": ["Presentación de productos y equipo", "Menú de navegación adaptable", "Diseño de formulario de contacto"]
+        "alt": "Vista previa del sitio Cojones Caffè"
       },
       "colmar-academy": {
         "title": "Colmar",
-        "headline": "Aprender algo nuevo.",
+        "headline": "Dise?ado para descubrir.",
         "summary": "Una página de academia con información del campus, categorías de cursos y una sección de vídeo.",
-        "alt": "Vista previa del sitio Colmar Academy",
-        "overview": "Una página estática de academia con una introducción, información del campus, categorías de cursos y una sección de tesis con vídeo.",
-        "features": ["Información de campus y orientación", "Diseño de categorías de cursos", "Vídeo integrado"]
+        "alt": "Vista previa del sitio Colmar Academy"
       },
       "web-style-guide": {
         "title": "Spectrum",
         "headline": "El lenguaje del diseño.",
         "summary": "Una guía interactiva de colores, degradados, muestras tipográficas y temas.",
-        "alt": "Vista previa de Website Style Guide",
-        "overview": "Una guía de estilos en el navegador que presenta una paleta, degradados, fuentes y estilos de texto mediante controles interactivos.",
-        "features": ["Vistas de color HEX, RGB y HSL", "Ejemplos de degradados y tipografía", "Controles de tema claro y oscuro"]
+        "alt": "Vista previa de Website Style Guide"
       },
       "ecommerce": {
         "title": "Commerce",
-        "headline": "Compras digitales.",
+        "headline": "Una mejor forma de explorar.",
         "summary": "Un catálogo con filtros por categoría, búsqueda, lista de deseos y carrito guardado en el navegador.",
-        "alt": "Inicio de tienda online con categorías de productos",
-        "overview": "Una demo de tienda estática con catálogo JSON, filtros por categoría, búsqueda, vistas de lista y cuadrícula, lista de deseos y carrito guardado en localStorage. El proceso de compra es una simulación frontend y no procesa pagos.",
-        "features": [
-          "Filtros por categoría y búsqueda",
-          "Vistas de cuadrícula y lista con lista de deseos",
-          "Carrito persistente y cantidades gestionadas en localStorage",
-          "Formulario de compra de demostración con validación en el navegador"
-        ]
+        "alt": "Inicio de tienda online con categorías de productos"
       }
     }
   },

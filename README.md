@@ -13,7 +13,7 @@
 
 - 🌱 I’m currently learning Full-Stack Development and other programming languages
 
-- 📫 How to reach me **jnawerth.libertagia@gmail.com**
+- 📫 How to reach me **jnawerth93@gmail.com**
 
 - ⚡ Fun fact :- All the clocks in Pulp Fiction are set to 4.20.
 
@@ -85,6 +85,14 @@ publishing, run `npm run lint`, `npm run typecheck`, and `npm run build`.
 The portfolio is available in English, Italian, and Spanish under `/en`, `/it`, and `/es`.
 Theme selection supports light, dark, and system preferences. Localized UI copy lives in
 `src/messages/`; keep the three dictionaries in sync when changing shared interface text.
+The homepage expertise disciplines and their related project slugs are configured in
+`src/data/expertise.ts`, with translated descriptions and technology labels in the dictionaries.
+The section uses a finite native scroll track when its stage fits and a normal-flow fallback
+for smaller viewports; reduced motion uses immediate accordion controls without pinning.
+The localized About narrative and timeline are maintained in `src/data/about.ts`. Optional
+language-specific PDF paths can be set in `siteConfig.cvHrefs`; leave a locale unset until its
+real document is available. The About-page photograph is stored in
+`public/resources/img/professional-portrait.webp`; the homepage retains its digital portrait.
 
 On Netlify, use the repository root as the base directory and `npm run build` as the build
 command. Leave the publish directory unset so Netlify can use its Next.js runtime. Netlify's
@@ -100,19 +108,33 @@ to override it when needed, especially for custom domains or local production ch
 - `src/i18n/` configures locale routing and message loading.
 - `src/messages/` contains the matching English, Italian, and Spanish dictionaries.
 - `public/resources/` contains portfolio preview images and public profile assets.
+- `public/resources/img/projects/` contains conceptual landscape and featured artwork.
+- `public/resources/projects/` contains project screenshots used in case studies.
 - `public/demos/` contains six standalone HTML/CSS/JavaScript projects. Their original
   directories and asset paths are preserved, and demo URLs do not receive locale prefixes.
 
 ### Updating portfolio content
 
-To add or edit a project, update `src/data/projects.ts`, add its translated case-study copy to the
-`projects.items` section in all three message dictionaries, and place any portfolio preview image
-in `public/resources/img/`. Keep standalone demo files and their relative assets inside
-`public/demos/`; do not convert them into Next.js pages. The localized project detail route and
-reusable card render the centralized project data.
+To add or edit a project, update `src/data/projects.ts`, add its title, summary and image
+description to `projects.items` in all three message dictionaries, and add its project-specific
+editorial sections in `src/messages/editorial/` for each locale. Each section has a label,
+heading and paragraphs, and may include `highlights`; set `gallery` to include the project's
+configured image gallery.
+Place project-specific screenshots in `public/resources/projects/<slug>/`. Set `featured` for homepage projects and `linkType` to
+`website` for an external site; standalone educational demos use the default demo label. The
+catalog order also determines the carousel and next-project sequence. Keep demo files and their
+relative assets inside `public/demos/`; do not convert them into Next.js pages. Only use
+authorized, sanitized screenshots and distinguish verified features from public claims.
 
-The contact form retains its existing FormSubmit endpoint. It redirects to a localized success
-page after submission; checkout in the ecommerce demo remains a client-side simulation. No CV
+Project `visuals` may specify a conceptual `cover`, an optional portrait `featured` cover, and
+an actual `hero` screenshot. Each image supplies its dimensions and localized alternative text.
+Absent visual roles fall back to the existing project image; supporting screenshots remain in
+the case-study gallery. The shared transition reveals the destination image within the moving
+frame, and falls back to ordinary navigation if either image cannot be prepared.
+
+The contact form sends to the configured contact email through FormSubmit. A new recipient may
+need to activate the address via FormSubmit's confirmation email before messages are delivered.
+It redirects to a localized success page after submission; checkout in the ecommerce demo remains a client-side simulation. No CV
 download is shown until a CV file is provided.
 
 The style-guide demo links its title back to its own page. Its former link targeted a nonexistent

@@ -15,6 +15,7 @@ export function ProjectImage({
   transitionScaleRadius = false,
   disablePointerMotion = false,
   priority = false,
+  objectPosition,
 }: {
   src: string;
   alt: string;
@@ -26,6 +27,7 @@ export function ProjectImage({
   transitionScaleRadius?: boolean;
   disablePointerMotion?: boolean;
   priority?: boolean;
+  objectPosition?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -65,6 +67,7 @@ export function ProjectImage({
           fill
           priority={priority}
           sizes={sizes}
+          style={{ objectPosition }}
         />
       </motion.div>
     </div>

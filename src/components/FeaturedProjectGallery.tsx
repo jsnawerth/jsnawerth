@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import type { Project } from "@/data/projects";
+import { getProjectFeaturedCover, type Project } from "@/data/projects";
+import { useLocale } from "next-intl";
 import { useProjectTransition } from "./ProjectTransitionProvider";
 
 type FeaturedProject = Project & {
@@ -20,6 +21,7 @@ export function FeaturedProjectGallery({
   previous,
   next,
   liveDemo,
+  liveWebsite,
   openNewTab,
 }: {
   projects: FeaturedProject[];
@@ -28,9 +30,11 @@ export function FeaturedProjectGallery({
   previous: string;
   next: string;
   liveDemo: string;
+  liveWebsite: string;
   openNewTab: string;
 }) {
   const id = useId();
+  const locale = useLocale();
   const { handleLinkClick } = useProjectTransition();
   const viewportRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; x: number; scroll: number; moved: boolean } | null>(null);
@@ -127,7 +131,10 @@ export function FeaturedProjectGallery({
           }}
         >
           <ul className="featured-track" data-active={active ? "true" : undefined}>
-            {projects.map(({ copy, slug, image, portraitImage, demoHref, technologies }) => (
+            {projects.map((project) => {
+              const { copy, slug, demoHref, linkType, technologies } = project;
+              const image = getProjectFeaturedCover(project);
+              return (
               <li
                 className="featured-project"
                 key={slug}
@@ -168,7 +175,7 @@ export function FeaturedProjectGallery({
                     }}
                   >
                     <span className="featured-preview">
-                      <Image src={portraitImage ?? image} alt={copy.alt} fill sizes={portraitImage ? portraitSizes : landscapeSizes} draggable={false} />
+                      <Image src={image.src} alt={image.alt?.[locale] ?? copy.alt} fill sizes={project.visuals?.featured || project.portraitImage ? portraitSizes : landscapeSizes} style={{ objectPosition: image.objectPosition }} draggable={false} />
                     </span>
                     <span className="featured-title-label">{copy.title} <span aria-hidden="true">↗</span></span>
                   </Link>
@@ -177,13 +184,13 @@ export function FeaturedProjectGallery({
                 <div className="featured-caption">
                   <span>{copy.category}</span>
                   <a href={demoHref} target="_blank" rel="noreferrer">
-                    {liveDemo} <span aria-hidden="true">↗</span>
+                    {linkType === "website" ? liveWebsite : liveDemo} <span aria-hidden="true">↗</span>
                     <span className="sr-only"> {copy.title} ({openNewTab})</span>
                   </a>
                 </div>
                 <p className="featured-technologies">{technologies.join(" / ")}</p>
               </li>
-            ))}
+            );})}
           </ul>
         </div>
         <div className="featured-overlay" aria-hidden="true">

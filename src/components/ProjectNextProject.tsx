@@ -5,7 +5,8 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
-import type { Project } from "@/data/projects";
+import { getProjectCover, type Project } from "@/data/projects";
+import { useLocale } from "next-intl";
 import { useProjectTransition } from "./ProjectTransitionProvider";
 import { ProjectImage } from "./ProjectImage";
 
@@ -27,6 +28,8 @@ export function ProjectNextProject({
   action: string;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const locale = useLocale();
+  const image = getProjectCover(project);
   const { handleLinkClick } = useProjectTransition();
   const href = `/projects/${project.slug}`;
 
@@ -126,11 +129,12 @@ export function ProjectNextProject({
         >
           <div className="case-study-next-panel">
             <ProjectImage
-              src={project.image}
-              alt={alt}
-              width={project.imageWidth}
-              height={project.imageHeight}
-              sizes="100vw"
+              src={image.src}
+              alt={image.alt?.[locale] ?? alt}
+              width={image.width}
+              height={image.height}
+              objectPosition={image.objectPosition}
+              sizes="(max-width: 640px) 340vw, (max-width: 1023px) 190vw, 100vw"
               transitionSlug={project.slug}
               transitionScaleRadius
               disablePointerMotion

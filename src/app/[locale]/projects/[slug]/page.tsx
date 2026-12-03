@@ -7,21 +7,10 @@ import { ProjectCaseStudyGallery } from "@/components/ProjectCaseStudyGallery";
 import { ProjectCaseStudyHero } from "@/components/ProjectCaseStudyHero";
 import { ProjectCaseStudySection } from "@/components/ProjectCaseStudySection";
 import { ProjectNextProject } from "@/components/ProjectNextProject";
+import { editorial } from "@/data/editorial";
 import { getProject, projects } from "@/data/projects";
 import { isLocale, routing } from "@/i18n/routing";
 import { createPageMetadata } from "@/lib/metadata";
-
-const extendedSectionDefinitions = [
-  { key: "objective", label: "objective" },
-  { key: "approach", label: "approach" },
-  { key: "architecture", label: "architecture" },
-  { key: "backendServices", label: "backendServices" },
-  { key: "databaseDesign", label: "databaseDesign" },
-  { key: "authentication", label: "authentication" },
-  { key: "integrations", label: "integrations" },
-  { key: "responsiveInterfaces", label: "responsiveInterfaces" },
-  { key: "technicalChallenges", label: "technicalChallenges" },
-] as const;
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -44,7 +33,7 @@ export async function generateMetadata({
   const copy = messages.projects.items[project.slug];
   return createPageMetadata({
     locale,
-    title: copy.title,
+    title: project.fullTitle ?? copy.title,
     description: copy.summary,
     path: `projects/${slug}`,
   });
@@ -66,29 +55,9 @@ export default async function ProjectPage({
     getMessages(),
   ]);
   const copy = messages.projects.items[project.slug];
-  const extendedSections = extendedSectionDefinitions.flatMap(({ key, label }) => {
-    const content = Reflect.get(copy, key);
-    return typeof content === "string" && content.trim()
-      ? [{ key, label: t(label), content }]
-      : [];
-  });
+  const sections = editorial[locale][project.slug].sections;
   const gallery = project.caseStudy?.gallery ?? [];
-  const contentSections = [
-    ...(copy.overview.trim()
-      ? [{ type: "overview" as const, id: "overview" }]
-      : []),
-    ...(copy.features.length
-      ? [{ type: "features" as const, id: "functionality" }]
-      : []),
-    ...extendedSections.map((section) => ({
-      type: "text" as const,
-      id: section.key,
-      label: section.label,
-      content: section.content,
-    })),
-    ...(gallery.length ? [{ type: "gallery" as const, id: "gallery" }] : []),
-  ];
-  const totalSections = contentSections.length + 2;
+  const totalSections = sections.length + 2;
   const projectIndex = projects.findIndex((item) => item.slug === project.slug);
   const nextProject =
     projects.length > 1 && projectIndex >= 0
@@ -110,78 +79,41 @@ export default async function ProjectPage({
           total={totalSections}
           label={t("projectSection")}
           category={t(project.category)}
-          status={t("complete")}
+          status={t(project.linkType === "website" ? "independentProject" : "complete")}
           creativeLabel={t("showcase")}
           technologiesLabel={t("builtWith")}
           project={project}
           copy={copy}
+          locale={locale}
         />
 
-        {contentSections.map((section, index) => {
-          const number = index + 2;
-
-          if (section.type === "overview") {
-            return (
-              <ProjectCaseStudySection
-                key={section.id}
-                number={number}
-                total={totalSections}
-                label={t("overview")}
-              >
-                <p className="case-study-lead" data-case-study-reveal>
-                  {copy.overview}
-                </p>
-              </ProjectCaseStudySection>
-            );
-          }
-
-          if (section.type === "features") {
-            return (
-              <ProjectCaseStudySection
-                key={section.id}
-                number={number}
-                total={totalSections}
-                label={t("implemented")}
-              >
-                <ul className="case-study-feature-list" data-case-study-reveal>
-                  {copy.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-              </ProjectCaseStudySection>
-            );
-          }
-
-          if (section.type === "text") {
-            return (
-              <ProjectCaseStudySection
-                key={section.id}
-                number={number}
-                total={totalSections}
-                label={section.label}
-              >
-                <p className="case-study-lead" data-case-study-reveal>
-                  {section.content}
-                </p>
-              </ProjectCaseStudySection>
-            );
-          }
-
-          return (
+        {sections.map((section, index) => (
             <ProjectCaseStudySection
-              key={section.id}
-              number={number}
+              key={section.label}
+              number={index + 2}
               total={totalSections}
-              label={t("gallery")}
+              label={section.label}
             >
-              <ProjectCaseStudyGallery
-                images={gallery}
-                layout={project.caseStudy?.galleryLayout ?? "wide"}
-                locale={locale}
-              />
+              <div className="case-study-story" data-case-study-reveal>
+                <h2>{section.heading}</h2>
+                <div className="case-study-story-copy">
+                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {section.highlights && section.highlights.length > 0 && (
+                    <ul className="case-study-feature-list">
+                      {section.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </div>
+              {section.gallery && gallery.length > 0 && (
+                <ProjectCaseStudyGallery
+                  images={gallery}
+                  layout={project.caseStudy?.galleryLayout ?? "wide"}
+                  locale={locale}
+                />
+              )}
             </ProjectCaseStudySection>
-          );
-        })}
+        ))}
 
         <ProjectCaseStudySection
           number={totalSections}
@@ -191,7 +123,7 @@ export default async function ProjectPage({
         >
           <div className="case-study-explore-links" data-case-study-reveal>
             <a className="text-link" href={project.demoHref} target="_blank" rel="noreferrer">
-              {t("liveDemo")} <span aria-hidden="true">↗</span>
+              {t(project.linkType === "website" ? "liveWebsite" : "liveDemo")} <span aria-hidden="true">↗</span>
               <span className="sr-only"> ({t("openNewTab")})</span>
             </a>
             {project.caseStudy?.sourceHref && (

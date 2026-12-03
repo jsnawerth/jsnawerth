@@ -2,7 +2,8 @@
 
 import { motion } from "motion/react";
 import { Link } from "@/i18n/navigation";
-import type { Project } from "@/data/projects";
+import { getProjectCover, type Project } from "@/data/projects";
+import { useLocale } from "next-intl";
 import { ProjectImage } from "./ProjectImage";
 
 export type ProjectCardCopy = {
@@ -15,6 +16,7 @@ export type ProjectCardCopy = {
   technologyLabel: string;
   caseStudy: string;
   liveDemo: string;
+  liveWebsite: string;
   openNewTab: string;
 };
 
@@ -25,6 +27,8 @@ export function ProjectCard({
   project: Project;
   copy: ProjectCardCopy;
 }) {
+  const image = getProjectCover(project);
+  const locale = useLocale();
   return (
     <motion.article
       className="project-card"
@@ -39,10 +43,11 @@ export function ProjectCard({
         aria-label={`${copy.caseStudy}: ${copy.title}`}
       >
         <ProjectImage
-          src={project.image}
-          alt={copy.alt}
-          width={project.imageWidth}
-          height={project.imageHeight}
+          src={image.src}
+          alt={image.alt?.[locale] ?? copy.alt}
+          width={image.width}
+          height={image.height}
+          objectPosition={image.objectPosition}
           transitionSlug={project.slug}
         />
       </Link>
@@ -73,7 +78,7 @@ export function ProjectCard({
             ))}
           </ul>
           <a href={project.demoHref} target="_blank" rel="noreferrer">
-            {copy.liveDemo} <span aria-hidden="true">↗</span>
+            {project.linkType === "website" ? copy.liveWebsite : copy.liveDemo} <span aria-hidden="true">↗</span>
             <span className="sr-only"> ({copy.openNewTab})</span>
           </a>
         </div>

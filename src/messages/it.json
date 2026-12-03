@@ -38,35 +38,40 @@
     "role": "Sviluppatore Full Stack",
     "downloadCv": "Scarica il CV",
     "scroll": "Scorri per esplorare",
-    "workEyebrow": "Progetti selezionati · 01—06",
+    "workEyebrow": "Progetti selezionati",
     "workTitle": "Una selezione di ciò che ho realizzato.",
     "workDescription": "Piccoli esperimenti ed esperienze web complete, curati con attenzione dall’idea ai dettagli.",
     "allProjects": "Tutti i progetti",
     "featuredProject": "Progetto in evidenza",
     "previousProject": "Progetto in evidenza precedente",
     "nextProject": "Progetto in evidenza successivo",
-    "expertiseEyebrow": "Il mio metodo",
-    "expertiseTitle": "Attenzione al design. Cura tecnica.",
-    "expertiseDescription": "Do struttura alle idee, curo i dettagli che fanno la differenza e continuo a imparare a ogni progetto.",
-    "expertiseItems": [
-      { "number": "01", "title": "Interfacce curate", "description": "Esperienze chiare e responsive, progettate intorno alle persone e ai contenuti." },
-      { "number": "02", "title": "Basi solide", "description": "Markup accessibile, codice manutenibile e attenzione alle prestazioni." },
-      { "number": "03", "title": "Apprendimento continuo", "description": "Curiosità e pratica per esplorare strumenti e risolvere problemi." }
-    ],
+    "expertiseEyebrow": "Competenze",
+    "expertiseTitle": "Creativo nel design. Tecnico per natura.",
+    "expertiseDescription": "Unisco design, tecnologia e problem solving per trasformare le idee in esperienze digitali funzionali.",
+    "expertiseRelated": "Progetti correlati",
+    "expertisePortfolio": "Portfolio JSNV",
+    "expertiseAbout": "Il mio approccio",
+    "expertiseItems": {
+      "frontend": { "title": "Sviluppo frontend", "description": "Creo interfacce responsive, accessibili e interattive con tecnologie web moderne.", "technologies": ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"] },
+      "backend": { "title": "Backend e integrazioni", "description": "Collego le interfacce alla logica applicativa, ai database, all'autenticazione e ai servizi esterni.", "technologies": ["Supabase", "PostgreSQL", "Logica server", "API REST", "Autenticazione", "Stripe"] },
+      "creative": { "title": "Sviluppo creativo", "description": "Unisco design visivo, movimento e interazione per creare esperienze digitali distintive.", "technologies": ["GSAP", "ScrollTrigger", "Design responsive", "Interfacce interattive", "UI/UX", "Transizioni tra elementi condivisi"] },
+      "deployment": { "title": "Pubblicazione e workflow", "description": "Porto le applicazioni dallo sviluppo locale alla pubblicazione sul web.", "technologies": ["Git", "GitHub", "Cloudflare", "Netlify", "Strumenti di build"] },
+      "problemSolving": { "title": "IT e problem solving", "description": "Dal 2022 circa offro assistenza tecnica da remoto, risoluzione di problemi software e supporto nella configurazione dei dispositivi.", "technologies": ["Assistenza remota", "Risoluzione problemi software", "Configurazione dispositivi"] }
+    },
     "aboutEyebrow": "Qualcosa su di me",
     "aboutPortraitAlt": "Ritratto digitale wireframe di Jerry, circondato da frammenti geometrici e codice.",
     "aboutTitle": "La curiosità è diventata un mestiere.",
     "aboutDescription": "Sono Jerry, uno sviluppatore in Italia. La curiosità per il funzionamento della tecnologia è diventata una pratica concreta di progettazione e sviluppo per il web.",
-    "aboutLink": "Scopri il mio approccio",
+    "aboutLink": "Scopri di più su di me",
     "contactEyebrow": "Hai qualcosa in mente?",
     "contactTitle": "PARLIAMONE.",
     "contactDescription": "Un progetto, un’opportunità o un’idea da esplorare.",
     "contactLink": "CONTATTAMI"
   },
   "projects": {
-    "eyebrow": "Progetti selezionati · 01—06",
+    "eyebrow": "Progetti selezionati",
     "title": "Progetti",
-    "description": "Una raccolta di progetti web indipendenti ed esercizi di apprendimento. Ogni scheda rimanda alla demo originale funzionante.",
+    "description": "Applicazioni indipendenti, concept di siti per attività ed esercizi di sviluppo web.",
     "all": "Tutti i progetti",
     "carousel": "carosello",
     "previousProject": "Progetto precedente",
@@ -78,12 +83,15 @@
     "resultsCount": "Progetti mostrati: {count, plural, one {# progetto} other {# progetti}}",
     "frontend": "Frontend",
     "business": "Siti per attività",
+    "fullstack": "Applicazione full stack",
     "showcase": "Progetto indipendente",
     "projectSection": "Progetto",
     "complete": "Demo completata",
+    "independentProject": "Progetto indipendente",
     "caseStudy": "Dettagli progetto",
     "explore": "Esplora",
     "liveDemo": "Apri la demo",
+    "liveWebsite": "Visita il sito",
     "sourceCode": "Codice sorgente",
     "nextProject": "Progetto successivo",
     "objective": "Obiettivo",
@@ -103,58 +111,59 @@
     "builtWith": "Tecnologie",
     "notFound": "Questo progetto non è disponibile.",
     "items": {
+      "ritmo-academy": {
+        "title": "Ritmo",
+        "headline": "Imparare attraverso il movimento.",
+        "summary": "Ritmo Academy è un'applicazione full stack indipendente per imparare a ballare online.",
+        "alt": "Pagina pubblica di Ritmo Academy dedicata all'apprendimento della danza"
+      },
+      "il-glicine": {
+        "title": "Glicine",
+        "headline": "La tradizione incontra il gusto.",
+        "summary": "Pasticceria Il Glicine è un concept di sito sviluppato indipendentemente.",
+        "alt": "Pagina dimostrativa di Pasticceria Il Glicine"
+      },
+      "buzzoni": {
+        "title": "Buzzoni",
+        "headline": "Guidati dalla precisione.",
+        "summary": "Un concept indipendente per Officina Autoriparazioni Buzzoni Alfio.",
+        "alt": "Pagina dimostrativa di Officina Autoriparazioni Buzzoni Alfio"
+      },
       "responsive-club": {
         "title": "Buddy",
         "headline": "Oltre il green.",
         "summary": "Un sito responsive per un club, con sezioni dedicate a golf, ristorazione, alloggi, eventi e tempo libero.",
-        "alt": "Anteprima del sito Buddy Golf Club",
-        "overview": "Un concept web articolato per Buddy Golf Club, con informazioni sul campo, gli alloggi, il ristorante, le aree relax e gli eventi.",
-        "features": ["Layout informativo responsive", "Menu di navigazione per dispositivi mobili", "Sezioni per campo, ristorazione, alloggi, relax ed eventi"]
+        "alt": "Anteprima del sito Buddy Golf Club"
       },
       "phrase-generator": {
         "title": "Inspire",
-        "headline": "Un po’ d’ispirazione ogni giorno.",
+        "headline": "Un pizzico di ispirazione inattesa.",
         "summary": "Un piccolo generatore che combina numero fortunato, spuntino e frase d’ispirazione.",
-        "alt": "Anteprima del generatore Daily Inspiration",
-        "overview": "Un esercizio leggero per browser che, con un pulsante, genera un numero, uno spuntino e una citazione casuali.",
-        "features": ["Generazione casuale di un numero", "Scelta casuale di spuntino e citazione", "Interazione con un solo pulsante"]
+        "alt": "Anteprima del generatore Daily Inspiration"
       },
       "business-site": {
         "title": "Cojones",
         "headline": "Il caffè ci unisce.",
         "summary": "Un concept per un sito di caffetteria con prodotti, team, contatti e menu responsive.",
-        "alt": "Anteprima del sito Cojones Caffè",
-        "overview": "Un concept a pagina singola per una caffetteria, con presentazione del menu, del team e una sezione contatti.",
-        "features": ["Presentazione di prodotti e team", "Menu di navigazione responsive", "Layout del modulo di contatto"]
+        "alt": "Anteprima del sito Cojones Caffè"
       },
       "colmar-academy": {
         "title": "Colmar",
-        "headline": "Imparare qualcosa di nuovo.",
+        "headline": "Progettato per scoprire.",
         "summary": "Una pagina per un’accademia con informazioni sul campus, categorie di corsi e video.",
-        "alt": "Anteprima del sito Colmar Academy",
-        "overview": "Una pagina statica per un’accademia, con introduzione, informazioni sul campus, categorie di corsi e un video dedicato a una tesi.",
-        "features": ["Informazioni su campus e orientamento", "Layout delle categorie dei corsi", "Video integrato"]
+        "alt": "Anteprima del sito Colmar Academy"
       },
       "web-style-guide": {
         "title": "Spectrum",
         "headline": "Il linguaggio del design.",
         "summary": "Una pagina interattiva di riferimento per colori, gradienti, tipografia e temi.",
-        "alt": "Anteprima della Website Style Guide",
-        "overview": "Una guida di stile nel browser che mostra una palette, gradienti, caratteri e stili di testo con controlli interattivi.",
-        "features": ["Visualizzazione dei colori HEX, RGB e HSL", "Esempi di gradienti e tipografia", "Controlli per tema chiaro e scuro"]
+        "alt": "Anteprima della Website Style Guide"
       },
       "ecommerce": {
         "title": "Commerce",
-        "headline": "Shopping digitale.",
+        "headline": "Un modo migliore di esplorare.",
         "summary": "Un catalogo con filtri per categoria, ricerca, lista dei desideri e carrello salvato nel browser.",
-        "alt": "Homepage del negozio online con categorie di prodotti",
-        "overview": "Una demo di negozio statico con catalogo prodotti in JSON, filtri per categoria, ricerca, viste elenco e griglia, lista dei desideri e carrello salvato in localStorage. Il checkout è una simulazione frontend e non elabora pagamenti.",
-        "features": [
-          "Filtri per categoria e ricerca prodotti",
-          "Viste griglia ed elenco con lista dei desideri",
-          "Carrello persistente e quantità gestite in localStorage",
-          "Modulo checkout dimostrativo con validazione lato client"
-        ]
+        "alt": "Homepage del negozio online con categorie di prodotti"
       }
     }
   },

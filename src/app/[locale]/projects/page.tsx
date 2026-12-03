@@ -64,6 +64,7 @@ export default async function ProjectsPage({
         next={t("nextProject")}
         caseStudy={t("caseStudy")}
         liveDemo={t("liveDemo")}
+        liveWebsite={t("liveWebsite")}
         openNewTab={t("openNewTab")}
       />
     </main>

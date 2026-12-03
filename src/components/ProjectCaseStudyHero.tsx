@@ -1,13 +1,13 @@
 import { ProjectImage } from "./ProjectImage";
 import { ProjectCaseStudySection } from "./ProjectCaseStudySection";
+import { getProjectHero, type Project } from "@/data/projects";
+import type { Locale } from "@/i18n/routing";
 
 export type ProjectCaseStudyCopy = {
   title: string;
   headline?: string;
   summary: string;
   alt: string;
-  overview: string;
-  features: readonly string[];
 };
 
 export function ProjectCaseStudyHero({
@@ -20,6 +20,7 @@ export function ProjectCaseStudyHero({
   technologiesLabel,
   project,
   copy,
+  locale,
 }: {
   number: number;
   total: number;
@@ -28,15 +29,11 @@ export function ProjectCaseStudyHero({
   status: string;
   creativeLabel: string;
   technologiesLabel: string;
-  project: {
-    slug: string;
-    image: string;
-    imageWidth: number;
-    imageHeight: number;
-    technologies: readonly string[];
-  };
+  project: Project;
   copy: ProjectCaseStudyCopy;
+  locale: Locale;
 }) {
+  const image = getProjectHero(project);
   return (
     <ProjectCaseStudySection
       number={number}
@@ -57,10 +54,10 @@ export function ProjectCaseStudyHero({
       <div className="case-study-hero-artwork">
         <div className="case-study-hero-image">
           <ProjectImage
-            src={project.image}
-            alt={copy.alt}
-            width={project.imageWidth}
-            height={project.imageHeight}
+            src={image.src}
+            alt={image.alt?.[locale] ?? copy.alt}
+            width={image.width}
+            height={image.height}
             sizes="(max-width: 620px) calc(100vw - 2.3rem), (max-width: 900px) 90vw, min(82vw, 1180px)"
             transitionSlug={project.slug}
             transitionId="project-hero-image"

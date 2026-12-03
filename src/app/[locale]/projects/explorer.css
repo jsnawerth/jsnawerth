@@ -272,7 +272,7 @@
   justify-items: end;
   align-items: center;
   width: 3.5rem;
-  min-height: 2.75rem;
+  min-height: clamp(1.5rem, 5svh, 2.75rem);
   padding: 0;
   touch-action: manipulation;
   background: transparent;
@@ -414,7 +414,7 @@
 
   .project-indicator-button {
     width: 2.75rem;
-    min-height: 2.75rem;
+    min-height: clamp(1.5rem, 5svh, 2.75rem);
     justify-items: end;
   }
 

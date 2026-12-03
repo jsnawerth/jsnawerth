@@ -38,35 +38,40 @@
     "role": "Full Stack Developer",
     "downloadCv": "Download CV",
     "scroll": "Scroll to explore",
-    "workEyebrow": "Selected work · 01—06",
+    "workEyebrow": "Selected work",
     "workTitle": "A selection of things I've built.",
     "workDescription": "Small experiments and complete web experiences, made with care from the first line to the final detail.",
     "allProjects": "View all projects",
     "featuredProject": "Featured project",
     "previousProject": "Previous featured project",
     "nextProject": "Next featured project",
-    "expertiseEyebrow": "How I work",
-    "expertiseTitle": "Design-minded. Engineering-led.",
-    "expertiseDescription": "I bring structure to ideas, pay attention to the details people feel, and keep learning through every build.",
-    "expertiseItems": [
-      { "number": "01", "title": "Thoughtful interfaces", "description": "Clear, responsive experiences built around real content and people." },
-      { "number": "02", "title": "Reliable foundations", "description": "Accessible markup, maintainable code, and careful attention to performance." },
-      { "number": "03", "title": "Continuous learning", "description": "A curious, hands-on approach to exploring tools and solving problems." }
-    ],
+    "expertiseEyebrow": "Expertise",
+    "expertiseTitle": "Creative by design. Technical by nature.",
+    "expertiseDescription": "I connect design, technology and problem-solving to turn ideas into functional digital experiences.",
+    "expertiseRelated": "Related work",
+    "expertisePortfolio": "JSNV portfolio",
+    "expertiseAbout": "About my approach",
+    "expertiseItems": {
+      "frontend": { "title": "Frontend engineering", "description": "Building responsive, accessible and interactive interfaces with modern web technologies.", "technologies": ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"] },
+      "backend": { "title": "Backend & integrations", "description": "Connecting interfaces to application logic, databases, authentication and external services.", "technologies": ["Supabase", "PostgreSQL", "Server-side logic", "REST APIs", "Authentication", "Stripe"] },
+      "creative": { "title": "Creative development", "description": "Combining visual design, motion and interaction to create distinctive digital experiences.", "technologies": ["GSAP", "ScrollTrigger", "Responsive design", "Interactive interfaces", "UI/UX", "Shared-element transitions"] },
+      "deployment": { "title": "Deployment & workflow", "description": "Taking applications from local development to deployed websites.", "technologies": ["Git", "GitHub", "Cloudflare", "Netlify", "Build tooling"] },
+      "problemSolving": { "title": "IT & problem solving", "description": "Providing remote technical assistance, software troubleshooting and device configuration support since around 2022.", "technologies": ["Remote assistance", "Software troubleshooting", "Device configuration"] }
+    },
     "aboutEyebrow": "A little about me",
     "aboutPortraitAlt": "Digital wireframe portrait of Jerry, surrounded by geometric fragments and code.",
     "aboutTitle": "Curiosity turned into a craft.",
     "aboutDescription": "I’m Jerry, a developer based in Italy. A long-standing curiosity about how technology works grew into a hands-on practice of designing and building for the web.",
-    "aboutLink": "More about my approach",
+    "aboutLink": "More about me",
     "contactEyebrow": "Have something in mind?",
     "contactTitle": "LET'S CONNECT.",
     "contactDescription": "A project, an opportunity, or an idea worth exploring.",
     "contactLink": "GET IN TOUCH"
   },
   "projects": {
-    "eyebrow": "Selected work · 01—06",
+    "eyebrow": "Selected work",
     "title": "Projects",
-    "description": "A collection of independent web projects and learning exercises. Each entry links to its original working demo.",
+    "description": "Independent applications, business website concepts, and web development exercises.",
     "all": "All projects",
     "carousel": "carousel",
     "previousProject": "Previous project",
@@ -78,12 +83,15 @@
     "resultsCount": "Showing {count, plural, one {# project} other {# projects}}",
     "frontend": "Frontend",
     "business": "Business websites",
+    "fullstack": "Full-stack application",
     "showcase": "Independent showcase",
     "projectSection": "Project",
     "complete": "Completed demo",
+    "independentProject": "Independent project",
     "caseStudy": "View project",
     "explore": "Explore",
     "liveDemo": "Open live demo",
+    "liveWebsite": "Visit website",
     "sourceCode": "Source code",
     "nextProject": "Next project",
     "objective": "Objective",
@@ -103,58 +111,59 @@
     "builtWith": "Built with",
     "notFound": "This project could not be found.",
     "items": {
+      "ritmo-academy": {
+        "title": "Ritmo",
+        "headline": "Learning through movement.",
+        "summary": "Ritmo Academy is an independent full-stack application for online dance learning.",
+        "alt": "Ritmo Academy public homepage showing its dance-learning introduction"
+      },
+      "il-glicine": {
+        "title": "Glicine",
+        "headline": "Tradition meets taste.",
+        "summary": "Pasticceria Il Glicine is an independently developed bakery website concept.",
+        "alt": "Pasticceria Il Glicine demonstration homepage"
+      },
+      "buzzoni": {
+        "title": "Buzzoni",
+        "headline": "Driven by precision.",
+        "summary": "An independent website concept for Officina Autoriparazioni Buzzoni Alfio.",
+        "alt": "Officina Autoriparazioni Buzzoni Alfio demonstration homepage"
+      },
       "responsive-club": {
         "title": "Buddy",
         "headline": "Beyond the fairway.",
         "summary": "A responsive club website presenting golf, dining, accommodation, events, and leisure.",
-        "alt": "Buddy Golf Club website preview",
-        "overview": "A multi-section website concept for Buddy Golf Club, bringing together information about the course, accommodation, restaurant, relaxation areas, and events.",
-        "features": ["Responsive informational layout", "Mobile navigation menu", "Course, dining, accommodation, leisure, and event sections"]
+        "alt": "Buddy Golf Club website preview"
       },
       "phrase-generator": {
         "title": "Inspire",
-        "headline": "A little daily inspiration.",
+        "headline": "A little unexpected inspiration.",
         "summary": "A small generator that combines a lucky number, snack suggestion, and inspirational quote.",
-        "alt": "Daily Inspiration phrase generator preview",
-        "overview": "A lightweight browser-based exercise that generates a random number, snack suggestion, and quote when the visitor presses a button.",
-        "features": ["Random number generation", "Random snack and quote selection", "Single-button interaction"]
+        "alt": "Daily Inspiration phrase generator preview"
       },
       "business-site": {
         "title": "Cojones",
         "headline": "Coffee brings us together.",
         "summary": "A café website concept with product, team, and contact sections and a responsive menu.",
-        "alt": "Cojones coffee website preview",
-        "overview": "A café-themed website concept presenting a coffee menu, team profiles, and a contact section in a single responsive page.",
-        "features": ["Product and team presentation", "Responsive navigation menu", "Contact form layout"]
+        "alt": "Cojones coffee website preview"
       },
       "colmar-academy": {
         "title": "Colmar",
-        "headline": "Learn something new.",
+        "headline": "Designed for discovery.",
         "summary": "An academy landing page featuring campus information, course categories, and a video exhibit.",
-        "alt": "Colmar Academy website preview",
-        "overview": "A static academy landing page with an introduction, campus information, course categories, and a thesis exhibit featuring a video.",
-        "features": ["Campus and orientation information", "Course category layout", "Embedded video exhibit"]
+        "alt": "Colmar Academy website preview"
       },
       "web-style-guide": {
         "title": "Spectrum",
         "headline": "The language of design.",
         "summary": "An interactive reference page for color formats, gradients, type specimens, and theme variants.",
-        "alt": "Website Style Guide preview",
-        "overview": "A browser-based style reference that demonstrates a palette, gradients, font choices, and text styles with interactive controls.",
-        "features": ["HEX, RGB, and HSL color views", "Gradient and typography examples", "Light and dark theme controls"]
+        "alt": "Website Style Guide preview"
       },
       "ecommerce": {
         "title": "Commerce",
-        "headline": "Digital shopping.",
+        "headline": "A better way to browse.",
         "summary": "A product catalog demo with category filters, search, wishlist, and a browser-stored cart.",
-        "alt": "E-commerce storefront homepage with product categories",
-        "overview": "A static storefront demo with a JSON-backed product catalog, category filtering, search, list and grid views, a wishlist, and a cart stored in localStorage. Checkout is a front-end simulation and does not process payments.",
-        "features": [
-          "Product category filtering and search",
-          "Grid and list views with wishlist",
-          "Cart persistence and quantity updates in localStorage",
-          "Front-end checkout form with client-side validation"
-        ]
+        "alt": "E-commerce storefront homepage with product categories"
       }
     }
   },
