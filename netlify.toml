@@ -3,3 +3,23 @@ command = "npm run build"
 
 [build.environment]
 NODE_VERSION = "24.19.0"
+
+[[headers]]
+for = "/resources/documents/cv/jerry-nawerth-cv-en.pdf"
+[headers.values]
+X-Robots-Tag = "noindex"
+
+[[headers]]
+for = "/resources/documents/cv/jerry-nawerth-cv-it.pdf"
+[headers.values]
+X-Robots-Tag = "noindex"
+
+[[headers]]
+for = "/resources/documents/cv/jerry-nawerth-cv-es.pdf"
+[headers.values]
+X-Robots-Tag = "noindex"
+
+[[headers]]
+for = "/demos/*"
+[headers.values]
+X-Robots-Tag = "noindex"

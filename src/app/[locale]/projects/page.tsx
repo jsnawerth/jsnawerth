@@ -5,40 +5,30 @@ import { ProjectCatalog, type LocalizedProject } from "@/components/ProjectCatal
 import { projects } from "@/data/projects";
 import { isLocale, routing } from "@/i18n/routing";
 import { createPageMetadata } from "@/lib/metadata";
+import { seoCopy } from "@/data/seo";
+import { Link } from "@/i18n/navigation";
 import "./explorer.css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const t = await getTranslations({ locale, namespace: "metadata" });
   return createPageMetadata({
     locale,
-    title: t("projects"),
-    description: t("description"),
+    title: seoCopy[locale].projectsTitle,
+    description: seoCopy[locale].projectsDescription,
     path: "projects",
   });
 }
 
-export default async function ProjectsPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
-  const [t, messages] = await Promise.all([
-    getTranslations("projects"),
-    getMessages(),
-  ]);
+  const [t, messages] = await Promise.all([getTranslations("projects"), getMessages()]);
   const projectCopies = messages.projects.items;
 
   const localizedProjects: LocalizedProject[] = projects.map((project) => {
@@ -55,7 +45,22 @@ export default async function ProjectsPage({
   });
 
   return (
-    <main id="main-content" className="project-wheel-page">
+    <main
+      id='main-content'
+      className='project-wheel-page'
+    >
+      <nav
+        className='sr-only project-crawl-links'
+        aria-label={t("title")}
+      >
+        <ul>
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <Link href={`/projects/${project.slug}`}>{projectCopies[project.slug].title}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <ProjectCatalog
         projects={localizedProjects}
         label={t("title")}

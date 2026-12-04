@@ -52,11 +52,31 @@
     "expertisePortfolio": "Portfolio JSNV",
     "expertiseAbout": "Mi enfoque",
     "expertiseItems": {
-      "frontend": { "title": "Desarrollo frontend", "description": "Creo interfaces adaptables, accesibles e interactivas con tecnologías web modernas.", "technologies": ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"] },
-      "backend": { "title": "Backend e integraciones", "description": "Conecto interfaces con la lógica de la aplicación, bases de datos, autenticación y servicios externos.", "technologies": ["Supabase", "PostgreSQL", "Lógica de servidor", "API REST", "Autenticación", "Stripe"] },
-      "creative": { "title": "Desarrollo creativo", "description": "Combino diseño visual, movimiento e interacción para crear experiencias digitales distintivas.", "technologies": ["GSAP", "ScrollTrigger", "Diseño adaptable", "Interfaces interactivas", "UI/UX", "Transiciones de elementos compartidos"] },
-      "deployment": { "title": "Despliegue y flujo de trabajo", "description": "Llevo aplicaciones del desarrollo local a su publicación en la web.", "technologies": ["Git", "GitHub", "Cloudflare", "Netlify", "Herramientas de compilación"] },
-      "problemSolving": { "title": "IT y resolución de problemas", "description": "Desde aproximadamente 2022 ofrezco asistencia técnica remota, solución de problemas de software y apoyo en la configuración de dispositivos.", "technologies": ["Asistencia remota", "Resolución de problemas de software", "Configuración de dispositivos"] }
+      "frontend": {
+        "title": "Desarrollo frontend",
+        "description": "Creo interfaces adaptables, accesibles e interactivas con tecnologías web modernas.",
+        "technologies": ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"]
+      },
+      "backend": {
+        "title": "Backend e integraciones",
+        "description": "Conecto interfaces con la lógica de la aplicación, bases de datos, autenticación y servicios externos.",
+        "technologies": ["Supabase", "PostgreSQL", "Lógica de servidor", "API REST", "Autenticación", "Stripe"]
+      },
+      "creative": {
+        "title": "Desarrollo creativo",
+        "description": "Combino diseño visual, movimiento e interacción para crear experiencias digitales distintivas.",
+        "technologies": ["GSAP", "ScrollTrigger", "Diseño adaptable", "Interfaces interactivas", "UI/UX", "Transiciones de elementos compartidos"]
+      },
+      "deployment": {
+        "title": "Despliegue y flujo de trabajo",
+        "description": "Llevo aplicaciones del desarrollo local a su publicación en la web.",
+        "technologies": ["Git", "GitHub", "Cloudflare", "Netlify", "Herramientas de compilación"]
+      },
+      "problemSolving": {
+        "title": "IT y resolución de problemas",
+        "description": "Desde aproximadamente 2022 ofrezco asistencia técnica remota, solución de problemas de software y apoyo en la configuración de dispositivos.",
+        "technologies": ["Asistencia remota", "Resolución de problemas de software", "Configuración de dispositivos"]
+      }
     },
     "aboutEyebrow": "Un poco sobre mí",
     "aboutPortraitAlt": "Retrato digital de Jerry en wireframe, rodeado de fragmentos geométricos y código.",
@@ -137,7 +157,7 @@
       },
       "phrase-generator": {
         "title": "Inspire",
-        "headline": "Un poco de inspiraci?n inesperada.",
+        "headline": "Un poco de inspiración inesperada.",
         "summary": "Un pequeño generador que combina un número de la suerte, una merienda y una cita inspiradora.",
         "alt": "Vista previa del generador Daily Inspiration"
       },
@@ -149,7 +169,7 @@
       },
       "colmar-academy": {
         "title": "Colmar",
-        "headline": "Dise?ado para descubrir.",
+        "headline": "Diseñado para descubrir.",
         "summary": "Una página de academia con información del campus, categorías de cursos y una sección de vídeo.",
         "alt": "Vista previa del sitio Colmar Academy"
       },

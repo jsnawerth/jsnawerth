@@ -5,11 +5,11 @@ import type { Locale } from "@/i18n/routing";
 import type { ProjectSlug } from "./projects";
 
 export type EditorialSection = {
+  id: string;
   label: string;
   heading: string;
   paragraphs: readonly string[];
   highlights?: readonly string[];
-  gallery?: boolean;
 };
 
 type ProjectEditorial = {

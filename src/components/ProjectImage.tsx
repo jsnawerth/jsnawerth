@@ -14,7 +14,7 @@ export function ProjectImage({
   transitionId,
   transitionScaleRadius = false,
   disablePointerMotion = false,
-  priority = false,
+  eager = false,
   objectPosition,
 }: {
   src: string;
@@ -26,7 +26,7 @@ export function ProjectImage({
   transitionId?: string;
   transitionScaleRadius?: boolean;
   disablePointerMotion?: boolean;
-  priority?: boolean;
+  eager?: boolean;
   objectPosition?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -35,12 +35,7 @@ export function ProjectImage({
   const y = useSpring(useMotionValue(0), { stiffness: 100, damping: 20 });
 
   const moveImage = (event: PointerEvent<HTMLDivElement>) => {
-    if (
-      disablePointerMotion ||
-      reduceMotion ||
-      event.pointerType !== "mouse" ||
-      !containerRef.current
-    ) return;
+    if (disablePointerMotion || reduceMotion || event.pointerType !== "mouse" || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     x.set(((event.clientX - rect.left) / rect.width - 0.5) * 7);
     y.set(((event.clientY - rect.top) / rect.height - 0.5) * 7);
@@ -52,7 +47,7 @@ export function ProjectImage({
       data-project-transition-image={transitionSlug}
       data-project-transition-scale-radius={transitionScaleRadius || undefined}
       ref={containerRef}
-      className="project-image"
+      className='project-image'
       onPointerMove={moveImage}
       onPointerLeave={() => {
         x.set(0);
@@ -60,12 +55,15 @@ export function ProjectImage({
       }}
       style={{ aspectRatio: `${width} / ${height}` }}
     >
-      <motion.div className="project-image-inner" style={{ x, y }}>
+      <motion.div
+        className='project-image-inner'
+        style={{ x, y }}
+      >
         <Image
           src={src}
           alt={alt}
           fill
-          priority={priority}
+          loading={eager ? "eager" : undefined}
           sizes={sizes}
           style={{ objectPosition }}
         />

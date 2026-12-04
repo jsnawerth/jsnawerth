@@ -89,15 +89,15 @@ The homepage expertise disciplines and their related project slugs are configure
 `src/data/expertise.ts`, with translated descriptions and technology labels in the dictionaries.
 The section uses a finite native scroll track when its stage fits and a normal-flow fallback
 for smaller viewports; reduced motion uses immediate accordion controls without pinning.
-The localized About narrative and timeline are maintained in `src/data/about.ts`. Optional
-language-specific PDF paths can be set in `siteConfig.cvHrefs`; leave a locale unset until its
-real document is available. The About-page photograph is stored in
+The localized About narrative and timeline are maintained in `src/data/about.ts`. Real CV PDFs
+and optional first-page WebP previews are discovered in `public/resources/documents/cv/`
+using the language-specific names in `src/data/cv.ts`; missing PDFs are not offered. The About-page photograph is stored in
 `public/resources/img/professional-portrait.webp`; the homepage retains its digital portrait.
 
 On Netlify, use the repository root as the base directory and `npm run build` as the build
 command. Leave the publish directory unset so Netlify can use its Next.js runtime. Netlify's
-`URL` environment variable supplies the canonical origin at build time. Set `NEXT_PUBLIC_SITE_URL`
-to override it when needed, especially for custom domains or local production checks.
+production origin defaults to `https://jsnvportfolio.netlify.app`. Set `NEXT_PUBLIC_SITE_URL`
+to the production custom domain when needed; do not set it to a deploy-preview URL.
 The build configuration requests Node.js 24.19.0. If a `NODE_VERSION` environment variable is
 set in Netlify's UI, update or remove it so it does not override the repository setting.
 
@@ -138,6 +138,25 @@ The contact form sends to the configured contact email through FormSubmit. A new
 need to activate the address via FormSubmit's confirmation email before messages are delivered.
 It redirects to a localized success page after submission; checkout in the ecommerce demo remains a client-side simulation. No CV
 download is shown until a CV file is provided.
+
+### Search and sharing
+
+Localized metadata is configured in `src/data/seo.ts` and `src/lib/metadata.ts`. The sitemap at
+`/sitemap.xml` contains localized canonical pages and language alternates. CV PDFs and standalone
+demos remain public but receive `X-Robots-Tag: noindex` through Netlify headers; verify those
+headers on the deployed site. Netlify deploy-preview and branch-deploy builds set noindex metadata
+and response headers without changing production canonicals.
+
+Social images are generated from the existing conceptual artwork and portrait with
+`node scripts/generate-social-images.mjs`; outputs are in `public/resources/img/social/`.
+Review the CV documents and previews for personal information before publishing.
+
+For Google Search Console, add the production URL-prefix property and follow Google's ownership
+verification instructions. For Bing Webmaster Tools, add the same production site and follow
+Bing's verification instructions. Alternatively set `GOOGLE_SITE_VERIFICATION` and
+`BING_SITE_VERIFICATION` to the respective provider's verification token values in Netlify and
+redeploy. Then verify ownership in each provider and submit the production `/sitemap.xml` URL.
+These settings do not install analytics or establish that a site has been indexed.
 
 The style-guide demo links its title back to its own page. Its former link targeted a nonexistent
 `index.html`; `style-guide.html` is the demo's only page and its project entrypoint.

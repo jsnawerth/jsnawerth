@@ -2,23 +2,48 @@
   "ritmo-academy": {
     "sections": [
       {
-        "label": "Il progetto",
-        "heading": "Dalla sala da ballo alla piattaforma digitale.",
+        "id": "platform",
+        "label": "La piattaforma",
+        "heading": "Una scuola di danza aperta oltre le sue mura.",
         "paragraphs": [
           "Ritmo Academy unisce la mia esperienza nella danza al mio lavoro di sviluppatore. Il progetto esplora come portare online l'energia e la struttura di una lezione di danza.",
           "L'esperienza presenta stili e livelli, poi accompagna gli studenti in uno spazio personale con lezioni e programmi organizzati intorno al loro percorso."
-        ],
-        "gallery": true
+        ]
       },
       {
-        "label": "L'esperienza",
-        "heading": "Un percorso di danza più personale.",
+        "id": "student",
+        "label": "Lo spazio dello studente",
+        "heading": "Un apprendimento costruito intorno a chi danza.",
         "paragraphs": [
           "Durante la registrazione vengono raccolte le preferenze di danza; nella dashboard, lezioni, programmi e impostazioni dell'account convivono in un unico spazio. I dati sui progressi collegano il percorso all'account dello studente.",
           "La localizzazione in italiano, inglese e spagnolo accompagna l'esperienza su lingue e schermi diversi."
         ]
       },
       {
+        "id": "classes",
+        "label": "Scoprire le lezioni",
+        "heading": "Trovare la lezione giusta per il momento.",
+        "paragraphs": [
+          "La libreria organizza stili e livelli in una struttura consultabile, aiutando gli studenti a passare da un interesse generale a una lezione mirata.",
+          "La presentazione responsive mantiene questa esperienza disponibile su desktop e mobile."
+        ]
+      },
+      {
+        "id": "programs",
+        "label": "Programmi di apprendimento",
+        "heading": "Una struttura per progredire con costanza.",
+        "paragraphs": [
+          "I programmi organizzano l'apprendimento in sequenze più intenzionali rispetto a una raccolta di lezioni singole. L'interfaccia rende visibile il percorso e il contributo di ogni parte alla pratica."
+        ]
+      },
+      {
+        "id": "journey",
+        "label": "Il percorso",
+        "heading": "Stili diversi, una pratica che continua.",
+        "paragraphs": ["L'esperienza collega gli stili di danza a un apprendimento progressivo, dando alla piattaforma pubblica e all'account dello studente una direzione comune."]
+      },
+      {
+        "id": "foundation",
         "label": "La piattaforma",
         "heading": "Una base pensata per imparare.",
         "paragraphs": [
@@ -31,36 +56,64 @@
   "il-glicine": {
     "sections": [
       {
+        "id": "identity",
         "label": "L'idea",
         "heading": "L'artigianalità prende forma sullo schermo.",
         "paragraphs": [
           "Questo progetto indipendente porta l'atmosfera di una pasticceria e caffetteria in uno spazio digitale accogliente. Dettagli botanici, toni morbidi e immagini dei prodotti lasciano parlare le specialità.",
           "L'obiettivo è semplice: permettere ai visitatori di scoprire i prodotti, esplorare il menù e trovare le informazioni utili senza perdere il carattere del luogo."
-        ],
-        "gallery": true
+        ]
       },
       {
+        "id": "menu",
         "label": "L'esperienza",
-        "heading": "Un invito alla scoperta.",
+        "heading": "Un menù semplice da consultare.",
         "paragraphs": [
           "Un menù digitale dedicato organizza i prodotti per categoria e permette di effettuare ricerche. La pagina principale collega la storia e le specialità ai contatti, alle indicazioni stradali e a una mappa opzionale.",
           "React, TypeScript e Tailwind CSS compongono un'interfaccia responsive, con animazioni che rispettano le preferenze di movimento ridotto."
         ]
+      },
+      {
+        "id": "products",
+        "label": "Le specialità",
+        "heading": "Lasciare che i prodotti raccontino la loro storia.",
+        "paragraphs": ["Una presentazione dedicata valorizza le specialità della pasticceria e i prodotti quotidiani; i dettagli editoriali su mobile rendono la navigazione personale e diretta."]
+      },
+      {
+        "id": "visit",
+        "label": "Organizzare una visita",
+        "heading": "Dalla navigazione alla visita in negozio.",
+        "paragraphs": ["Posizione, contatti e informazioni pratiche restano vicini alla storia dei prodotti, accompagnando i visitatori dalla scoperta del menù alla pianificazione della visita."]
+      },
+      {
+        "id": "responsive",
+        "label": "Su ogni schermo",
+        "heading": "Un'identità coerente in ogni formato.",
+        "paragraphs": ["Le composizioni desktop e mobile mantengono lo stesso linguaggio visivo accogliente, adattando navigazione e densità dei contenuti allo spazio disponibile."]
       }
     ]
   },
   "buzzoni": {
     "sections": [
       {
+        "id": "workshop",
         "label": "L'idea",
         "heading": "Chiarezza per un mestiere di precisione.",
         "paragraphs": [
           "Questo progetto indipendente per Officina Autoriparazioni Buzzoni Alfio racconta la competenza nel settore automobilistico con un linguaggio visivo diretto. Dettagli meccanici e toni industriali fanno da cornice alle informazioni.",
           "Servizi, immagini dell'officina e contatti pratici convivono in un percorso unico e accessibile."
-        ],
-        "gallery": true
+        ]
       },
       {
+        "id": "services",
+        "label": "I servizi",
+        "heading": "Rendere il lavoro facile da capire.",
+        "paragraphs": [
+          "La presentazione organizza le informazioni dell'officina in aree chiare e leggibili. I layout responsive mantengono questa gerarchia senza attenuare il carattere tecnico dell'identità."
+        ]
+      },
+      {
+        "id": "contact",
         "label": "L'esperienza",
         "heading": "Ogni informazione al suo posto.",
         "paragraphs": [
@@ -73,16 +126,34 @@
   "ecommerce": {
     "sections": [
       {
+        "id": "discovery",
         "label": "La sfida",
-        "heading": "Un modo migliore di esplorare.",
+        "heading": "Un catalogo pensato per scegliere con chiarezza.",
         "paragraphs": [
           "Questo esercizio frontend trasforma una raccolta di prodotti elettronici in un catalogo navigabile. L'attenzione è sulla ricerca dei prodotti e sulla gestione delle proprie scelte."
         ],
         "highlights": ["Filtri per categoria e ricerca", "Viste a griglia e a lista", "Lista dei desideri"]
       },
       {
+        "id": "browsing",
+        "label": "Scoprire i prodotti",
+        "heading": "Scelte utili, senza perdere la visione d'insieme.",
+        "paragraphs": [
+          "Filtri per categoria, ricerca e diverse modalità di visualizzazione offrono modi diretti per esplorare il catalogo. Il layout responsive accompagna la navigazione anche su mobile."
+        ]
+      },
+      {
+        "id": "cart",
+        "label": "Il carrello",
+        "heading": "Tenere ogni scelta a portata di mano.",
+        "paragraphs": [
+          "I controlli del carrello permettono di rivedere gli articoli e modificarne le quantità. localStorage conserva il carrello tra le visite alla demo, collegando la scoperta dei prodotti a una sessione di acquisto continua."
+        ]
+      },
+      {
+        "id": "checkout",
         "label": "L'approccio",
-        "heading": "Dalla scelta a un checkout simulato.",
+        "heading": "Un percorso d'acquisto completo e simulato.",
         "paragraphs": [
           "Moduli JavaScript mostrano i prodotti da dati JSON e gestiscono un carrello salvato in localStorage. È possibile modificare le quantità e compilare un modulo di checkout sul frontend, senza elaborare pagamenti."
         ]
@@ -92,60 +163,151 @@
   "business-site": {
     "sections": [
       {
+        "id": "identity",
         "label": "L'idea",
-        "heading": "Il caffè ci unisce.",
+        "heading": "Un'introduzione accogliente alla caffetteria.",
         "paragraphs": [
           "Cojones è un concept per una caffetteria, ispirato al piacere di condividere un caffè. Fotografie dei prodotti, menù e profili del team creano una presentazione accogliente.",
           "La pagina, realizzata in HTML, CSS e JavaScript, si adatta agli schermi più piccoli con un menù di navigazione mobile e include un layout per il modulo di contatto."
         ]
+      },
+      {
+        "id": "responsive",
+        "label": "Struttura responsive",
+        "heading": "Un luogo familiare, facile da esplorare.",
+        "paragraphs": [
+          "La pagina organizza presentazione della caffetteria, menù e informazioni pratiche in una sequenza chiara. La navigazione responsive mantiene la stessa struttura anche sugli schermi più piccoli."
+        ]
+      },
+      {
+        "id": "products",
+        "label": "Caffè e prodotti",
+        "heading": "Dare una voce visiva al menù.",
+        "paragraphs": ["Le immagini di caffè e prodotti portano l'identità della caffetteria lungo la pagina e offrono ai visitatori un'idea immediata della proposta."]
+      },
+      {
+        "id": "team",
+        "label": "Il team",
+        "heading": "Una presentazione più personale.",
+        "paragraphs": ["La sezione dedicata al team crea un legame umano con il marchio e bilancia i contenuti incentrati sul menù."]
+      },
+      {
+        "id": "contact",
+        "label": "Contatti",
+        "heading": "Informazioni pratiche, presentate con chiarezza.",
+        "paragraphs": ["Il layout del modulo di contatto dà una struttura chiara alla parte finale della pagina. È una presentazione visiva del modulo, senza un servizio di invio collegato."]
       }
     ]
   },
   "responsive-club": {
     "sections": [
       {
+        "id": "club",
         "label": "L'idea",
         "heading": "Oltre il fairway.",
         "paragraphs": [
           "Buddy Golf Club è un concept responsive che presenta molto più di un campo da golf: ospitalità, ristorazione, relax ed eventi affiancano l'esperienza sportiva.",
           "Una struttura a sezioni e la navigazione mobile riuniscono i diversi aspetti del club attraverso HTML, CSS e JavaScript."
         ]
+      },
+      {
+        "id": "responsive",
+        "label": "Struttura responsive",
+        "heading": "Un'offerta ampia, con un percorso chiaro.",
+        "paragraphs": ["La struttura della pagina riunisce le diverse proposte del club in un'esperienza navigabile. Il layout mobile conserva la gerarchia e rende le sezioni comode da consultare."]
+      },
+      {
+        "id": "stay",
+        "label": "Soggiornare e rilassarsi",
+        "heading": "Molto più del campo da golf.",
+        "paragraphs": ["Le informazioni sul campo e sull'alloggio si affiancano a ristorazione, relax ed eventi, presentando il club come un luogo da vivere anche oltre una partita."]
+      },
+      {
+        "id": "details",
+        "label": "I dettagli",
+        "heading": "Una conclusione pensata per la visita.",
+        "paragraphs": ["Una testimonianza e una navigazione chiara nel footer concludono il percorso informativo e mantengono accessibili le destinazioni principali."]
       }
     ]
   },
   "colmar-academy": {
     "sections": [
       {
+        "id": "campus",
         "label": "Il concept",
-        "heading": "Progettato per scoprire.",
+        "heading": "La vita nel campus e i percorsi di studio.",
         "paragraphs": [
           "Colmar Academy è un esercizio di landing page dedicato alla formazione, che presenta la vita nel campus e le aree di studio attraverso una gerarchia visiva chiara.",
           "Realizzata in HTML e CSS, la pagina unisce informazioni di orientamento, categorie di corsi e una mostra di progetti con video, adattandosi a schermi diversi."
         ]
+      },
+      {
+        "id": "responsive",
+        "label": "Apprendimento responsive",
+        "heading": "La storia del campus si adatta allo schermo.",
+        "paragraphs": ["La pagina adatta le informazioni sul campus e la navigazione agli schermi più piccoli, mantenendo un percorso chiaro tra i contenuti didattici."]
+      },
+      {
+        "id": "courses",
+        "label": "Corsi e progetti",
+        "heading": "Dare spazio a ciò che gli studenti possono scoprire.",
+        "paragraphs": ["Le categorie dei corsi convivono con le informazioni sul campus e con la mostra multimediale esistente, offrendo ai futuri studenti diversi modi per esplorare la pagina."]
       }
     ]
   },
   "web-style-guide": {
     "sections": [
       {
+        "id": "system",
         "label": "Il concept",
-        "heading": "Il linguaggio del design.",
+        "heading": "Colore, tipografia e componenti di un sistema visivo.",
         "paragraphs": [
           "Spectrum è una guida interattiva agli elementi di un'identità visiva: colori, gradienti, caratteri e stili di testo.",
           "I controlli JavaScript permettono di passare tra i formati HEX, RGB e HSL e di esplorare i temi chiaro e scuro. HTML e CSS strutturano e presentano gli esempi."
         ]
+      },
+      {
+        "id": "responsive",
+        "label": "La guida",
+        "heading": "Un sistema da esplorare.",
+        "paragraphs": ["La guida presenta i riferimenti su desktop e mobile, mantenendo esempi e controlli collegati mentre cambia lo spazio disponibile."]
+      },
+      {
+        "id": "color",
+        "label": "Colori e temi",
+        "heading": "Confrontare il colore nel suo contesto.",
+        "paragraphs": ["I controlli dei temi rendono immediato il confronto tra le varianti chiare e scure; gli esempi di gradienti mostrano le combinazioni oltre il singolo campione."]
+      },
+      {
+        "id": "type",
+        "label": "Tipografia",
+        "heading": "Una gerarchia per ogni tipo di testo.",
+        "paragraphs": ["Famiglie tipografiche e stili del testo sono presentati come esempi concreti, così scala e gerarchia diventano parte della guida."]
       }
     ]
   },
   "phrase-generator": {
     "sections": [
       {
+        "id": "experiment",
         "label": "L'esperimento",
-        "heading": "Un pizzico di ispirazione inattesa.",
+        "heading": "Una piccola dose di casualità.",
         "paragraphs": [
           "Inspire è un piccolo esperimento per il browser costruito intorno alla sorpresa. Un solo pulsante combina un numero casuale, uno spuntino e una citazione.",
           "L'interazione è volutamente semplice: HTML e CSS incorniciano l'esperienza, mentre JavaScript sceglie una nuova combinazione."
         ]
+      },
+      {
+        "id": "responsive",
+        "label": "L'interfaccia",
+        "heading": "Una piccola interazione, su ogni schermo.",
+        "paragraphs": ["Il layout responsive mantiene diretta l'interfaccia a un solo comando, sia su desktop sia su mobile."]
+      },
+      {
+        "id": "generator",
+        "label": "Il generatore",
+        "heading": "Tre elementi per una nuova combinazione.",
+        "paragraphs": ["Ogni interazione sceglie un numero casuale, uno spuntino e una citazione ispirazionale. Il progetto presenta questa semplice combinazione senza attribuirsi altre funzioni."]
       }
     ]
   }

@@ -14,6 +14,8 @@ import { getHomeSectionAnchor } from "@/data/homeSections";
 import { expertiseDisciplines } from "@/data/expertise";
 import { isLocale, routing } from "@/i18n/routing";
 import { createPageMetadata } from "@/lib/metadata";
+import { seoCopy } from "@/data/seo";
+import { homeStructuredData, JsonLd } from "@/lib/structuredData";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -22,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return createPageMetadata({ locale, title: "title", description: "description", path: "" });
+  return createPageMetadata({ locale, title: seoCopy[locale].homeTitle, description: seoCopy[locale].homeDescription, path: "" });
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,13 +33,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
 
   const [t, projectsT, messages] = await Promise.all([getTranslations("home"), getTranslations("projects"), getMessages()]);
-  const featuredProjects = projects.filter((project) => project.featured).map((project) => ({
-    ...project,
-    copy: {
-      ...messages.projects.items[project.slug],
-      category: projectsT(project.category),
-    },
-  }));
+  const featuredProjects = projects
+    .filter((project) => project.featured)
+    .map((project) => ({
+      ...project,
+      copy: {
+        ...messages.projects.items[project.slug],
+        category: projectsT(project.category),
+      },
+    }));
   const expertise = expertiseDisciplines.map((discipline) => ({
     ...discipline,
     copy: messages.home.expertiseItems[discipline.id],
@@ -46,15 +50,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       title: getProject(slug)?.fullTitle ?? messages.projects.items[slug].title,
     })),
   }));
-  const personSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.name,
-    jobTitle: t("role"),
-    url: process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || undefined,
-    sameAs: siteConfig.socials.map((social) => social.href),
-  };
-
   return (
     <>
       <main
@@ -79,7 +74,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           className='work-section section-space indexed-section'
           id={getHomeSectionAnchor("projects")}
         >
-          <SectionIndex section="projects" />
+          <SectionIndex section='projects' />
           <div className='container'>
             <Reveal className='section-intro'>
               <div className='section-intro-copy'>
@@ -125,7 +120,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           className='about-preview section-space indexed-section'
           id={getHomeSectionAnchor("about")}
         >
-          <SectionIndex section="about" />
+          <SectionIndex section='about' />
           <div className='container about-preview-layout'>
             <DigitalPortrait alt={t("aboutPortraitAlt")} />
             <Reveal className='about-preview-copy'>
@@ -149,10 +144,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           contact={t("contactLink")}
         />
       </main>
-      <script
-        type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
+      <JsonLd value={homeStructuredData(locale)} />
     </>
   );
 }

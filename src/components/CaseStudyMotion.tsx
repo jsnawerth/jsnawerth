@@ -17,8 +17,8 @@ export function CaseStudyMotion({ children }: { children: ReactNode }) {
 
       const media = gsap.matchMedia();
       media.add("(prefers-reduced-motion: no-preference)", () => {
-        const targets = scope.querySelectorAll<HTMLElement>("[data-case-study-reveal]");
-        targets.forEach((target) => {
+        const textTargets = scope.querySelectorAll<HTMLElement>("[data-case-study-reveal]");
+        textTargets.forEach((target) => {
           gsap.fromTo(
             target,
             { autoAlpha: 0, y: 18 },
@@ -35,6 +35,26 @@ export function CaseStudyMotion({ children }: { children: ReactNode }) {
             },
           );
         });
+
+        const imageTargets = scope.querySelectorAll<HTMLElement>("[data-case-study-image-reveal]");
+        imageTargets.forEach((target) => {
+          gsap.fromTo(
+            target,
+            { autoAlpha: 0, clipPath: "inset(0 0 14% 0)", y: 16 },
+            {
+              autoAlpha: 1,
+              clipPath: "inset(0 0 0% 0)",
+              y: 0,
+              duration: 0.9,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: target,
+                start: "top 88%",
+                once: true,
+              },
+            },
+          );
+        });
       });
 
       return () => media.revert();
@@ -42,5 +62,12 @@ export function CaseStudyMotion({ children }: { children: ReactNode }) {
     { scope: scopeRef },
   );
 
-  return <div className="case-study-motion" ref={scopeRef}>{children}</div>;
+  return (
+    <div
+      className='case-study-motion'
+      ref={scopeRef}
+    >
+      {children}
+    </div>
+  );
 }

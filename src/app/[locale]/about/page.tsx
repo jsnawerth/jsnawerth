@@ -4,10 +4,14 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ClosingContactHero } from "@/components/ClosingContactHero";
 import { AboutTimeline } from "@/components/AboutTimeline";
+import { CvSection } from "@/components/CvSection";
 import { aboutCopy } from "@/data/about";
-import { siteConfig } from "@/data/site";
+import { getCvDocuments } from "@/data/cv";
 import { isLocale, routing } from "@/i18n/routing";
 import { createPageMetadata } from "@/lib/metadata";
+import { seoCopy } from "@/data/seo";
+import { JsonLd, personData, personId, websiteId } from "@/lib/structuredData";
+import { siteOrigin } from "@/data/site";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -16,12 +20,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const t = await getTranslations({ locale, namespace: "metadata" });
   return createPageMetadata({
     locale,
-    title: t("about"),
-    description: t("description"),
+    title: seoCopy[locale].aboutTitle,
+    description: seoCopy[locale].aboutDescription,
     path: "about",
+    image: "/resources/img/social/about.jpg",
   });
 }
 
@@ -31,13 +35,29 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const copy = aboutCopy[locale];
-  const cv = siteConfig.cvHrefs[locale];
+  const cvDocuments = getCvDocuments();
 
   return (
     <main
       id='main-content'
       className='about-editorial'
     >
+      <JsonLd
+        value={{
+          "@context": "https://schema.org",
+          "@graph": [
+            personData(),
+            {
+              "@type": "ProfilePage",
+              "@id": new URL(`/${locale}/about`, siteOrigin).toString(),
+              url: new URL(`/${locale}/about`, siteOrigin).toString(),
+              inLanguage: locale,
+              isPartOf: { "@id": websiteId },
+              mainEntity: { "@id": personId },
+            },
+          ],
+        }}
+      />
       <header className='container about-hero'>
         <div className='about-hero-heading'>
           <p className='eyebrow'>{copy.eyebrow}</p>
@@ -49,8 +69,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             className='about-hero-portrait'
             src='/resources/img/professional-portrait.webp'
             alt={copy.portraitAlt}
-            width={768}
-            height={1024}
+            width={1086}
+            height={1448}
+            loading='eager'
             sizes='(max-width: 620px) 90vw, (max-width: 820px) 560px, 50vw'
           />
           <div className='about-hero-intro'>
@@ -133,25 +154,20 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <p className='eyebrow'>{copy.cvEyebrow}</p>
             <h2 className='section-heading'>{copy.cvTitle}</h2>
             <p>{copy.cvDescription}</p>
-            {cv && (
-              <div className='about-cv-actions'>
-                <a
-                  className='text-link'
-                  href={cv}
-                  target='_blank'
-                  rel='noreferrer'
-                >
-                  {copy.cvView} ↗
-                </a>
-                <a
-                  className='text-link'
-                  href={cv}
-                  download
-                >
-                  {copy.cvDownload} ↓
-                </a>
-              </div>
-            )}
+            <CvSection
+              key={locale}
+              documents={cvDocuments}
+              locale={locale}
+              labels={{
+                language: copy.cvLanguage,
+                preview: copy.cvPreview,
+                view: copy.cvView,
+                download: copy.cvDownload,
+                unavailable: copy.cvUnavailable,
+                openNewTab: copy.cvOpenNewTab,
+                contact: t("contactLink"),
+              }}
+            />
           </div>
         </div>
       </section>

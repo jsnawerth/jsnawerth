@@ -9,27 +9,21 @@ export async function createPageMetadata({
   description,
   path,
   noIndex,
+  image = "/resources/img/social/default.jpg",
 }: {
   locale: Locale;
   title: string;
   description: string;
   path: string;
   noIndex?: boolean;
+  image?: string;
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "metadata" });
-  const pageTitle = title === "title" ? t("title") : `${title} — ${siteConfig.name}`;
+  const pageTitle = title === "title" ? t("title") : title;
   const pageDescription = description === "description" ? t("description") : description;
   const canonicalPath = `/${locale}${path ? `/${path.replace(/^\/+/, "")}` : ""}`;
-  const languages = Object.fromEntries(
-    routing.locales.map((supportedLocale) => [
-      supportedLocale,
-      new URL(`/${supportedLocale}${path ? `/${path.replace(/^\/+/, "")}` : ""}`, siteOrigin),
-    ]),
-  );
-  languages["x-default"] = new URL(
-    `/en${path ? `/${path.replace(/^\/+/, "")}` : ""}`,
-    siteOrigin,
-  );
+  const languages = Object.fromEntries(routing.locales.map((supportedLocale) => [supportedLocale, new URL(`/${supportedLocale}${path ? `/${path.replace(/^\/+/, "")}` : ""}`, siteOrigin).toString()]));
+  languages["x-default"] = new URL(`/${routing.defaultLocale}${path ? `/${path.replace(/^\/+/, "")}` : ""}`, siteOrigin).toString();
   const canonical = new URL(canonicalPath, siteOrigin);
 
   return {
@@ -37,19 +31,26 @@ export async function createPageMetadata({
     title: pageTitle,
     description: pageDescription,
     alternates: { canonical, languages },
-    robots: noIndex ? { index: false, follow: false } : undefined,
+    robots: noIndex || (process.env.CONTEXT && process.env.CONTEXT !== "production") ? { index: false, follow: false } : { index: true, follow: true },
+    icons: { icon: "/resources/img/favicon.svg", shortcut: "/resources/img/favicon.png" },
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+      other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+    },
     openGraph: {
       title: pageTitle,
       description: pageDescription,
       url: canonical,
-      siteName: siteConfig.name,
-      locale,
+      siteName: `${siteConfig.wordmark} ${siteConfig.name}`,
+      locale: { en: "en_US", it: "it_IT", es: "es_ES" }[locale],
+      alternateLocale: routing.locales.filter((item) => item !== locale).map((item) => ({ en: "en_US", it: "it_IT", es: "es_ES" })[item]),
       type: "website",
       images: [
         {
-          url: new URL(`/${locale}/opengraph-image`, siteOrigin),
+          url: new URL(image, siteOrigin),
           width: 1200,
           height: 630,
+          alt: pageTitle,
         },
       ],
     },
@@ -57,7 +58,7 @@ export async function createPageMetadata({
       card: "summary_large_image",
       title: pageTitle,
       description: pageDescription,
-      images: [new URL(`/${locale}/opengraph-image`, siteOrigin)],
+      images: [{ url: new URL(image, siteOrigin), alt: pageTitle }],
     },
   };
 }
